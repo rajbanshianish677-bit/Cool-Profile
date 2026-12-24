@@ -1,7 +1,13 @@
-@import "@fontsource-variable/geist";
 @import "tailwindcss";
 @import "./obsidian.css";
 @plugin "@tailwindcss/typography";
+@font-face {
+  font-family: "Geist Variable";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "Amsterdam Handwriting";
   src: url("/fonts/amsterdam-handwriting.ttf") format("truetype");
@@ -93,6 +99,7 @@
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
+  --caption: #a5a5a5;
   --accent: oklch(0.371 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -274,13 +281,14 @@
   }
 }
 
-/* Smooth theme changes: colors, borders and shadows ease between light/dark.
-   Kept in the base layer so component transitions still take priority. */
+/* Smooth theme change: enabled only for the ~400ms around a theme switch,
+   so it costs nothing during load or scroll. */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
-    *,
-    *::before,
-    *::after {
+    .theme-transition,
+    .theme-transition *,
+    .theme-transition *::before,
+    .theme-transition *::after {
       transition-property:
         color, background-color, border-color, outline-color, fill, stroke,
         box-shadow, text-decoration-color;
@@ -288,6 +296,25 @@
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 0.35s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+
+.hero-enter-delay {
+  animation-delay: 70ms;
 }
 
 @keyframes dot-flicker {
@@ -339,7 +366,7 @@
   }
 }
 
-/* ===== Data Rain background ===== */
+/* ===== Data Rain background (lightweight: one canvas, no blend/blur layers) ===== */
 :root {
   --dr-bg-0: #f7f9fd;
   --dr-bg-1: #eef4ff;
@@ -348,11 +375,6 @@
   --dr-mid: #7c3aed;
   --dr-hot: #db2777;
   --dr-core: #1e293b;
-  --dr-vignette: 0.16;
-  --dr-grain: 0.04;
-  --dr-bloom-blur: 10px;
-  --dr-bloom-opacity: 0.3;
-  --dr-root-opacity: 0.85;
 }
 
 :root.dark {
@@ -363,20 +385,6 @@
   --dr-mid: #8a5cff;
   --dr-hot: #ff3d9a;
   --dr-core: #eafcff;
-  --dr-vignette: 0.62;
-  --dr-grain: 0.05;
-  --dr-bloom-blur: 10px;
-  --dr-bloom-opacity: 0.7;
-  --dr-root-opacity: 0.7;
-}
-
-@keyframes dr-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .dr-root {
@@ -389,49 +397,17 @@
     radial-gradient(120% 90% at 50% 0%, var(--dr-bg-2) 0%, transparent 55%),
     linear-gradient(180deg, var(--dr-bg-1) 0%, var(--dr-bg-0) 100%);
   transform: translateZ(0);
-  opacity: var(--dr-root-opacity);
 }
 
 .dr-root--contained {
   position: absolute;
 }
 
-.dr-main,
-.dr-bloom {
+.dr-main {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-.dr-bloom {
-  filter: blur(var(--dr-bloom-blur));
-  opacity: var(--dr-bloom-opacity);
-  mix-blend-mode: screen;
-}
-
-:root:not(.dark) .dr-bloom {
-  mix-blend-mode: multiply;
-}
-
-.dr-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 80% 70% at 50% 50%,
-    transparent 35%,
-    rgba(0, 0, 0, var(--dr-vignette)) 100%
-  );
-}
-
-.dr-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--dr-grain);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

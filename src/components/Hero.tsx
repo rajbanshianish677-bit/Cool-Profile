@@ -3,10 +3,7 @@ import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
-import { motion } from "motion/react";
 import { Link } from "react-router";
-
-import { containerVariants, itemVariants } from "@/lib/motionVariants";
 
 const Hero = () => {
   return (
@@ -14,16 +11,8 @@ const Hero = () => {
       className="flex flex-col justify-center pt-[144px] pb-2 sm:pt-[160px]"
       id="home"
     >
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6 sm:space-y-8"
-      >
-        <motion.div
-          variants={itemVariants}
-          className="flex items-center gap-4 sm:gap-6"
-        >
+      <div className="hero-enter space-y-6 sm:space-y-8">
+        <div className="flex items-center gap-4 sm:gap-6">
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
               src={`${import.meta.env.BASE_URL}images/anish.webp`}
@@ -57,9 +46,9 @@ const Hero = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div variants={itemVariants} className="space-y-5">
+        <div className="hero-enter hero-enter-delay space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
             Cybersecurity &amp; Networking Student -{" "}
             <span className="font-light text-muted-foreground">
@@ -102,8 +91,8 @@ const Hero = () => {
               <BookText size={15} />
             </a>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 };

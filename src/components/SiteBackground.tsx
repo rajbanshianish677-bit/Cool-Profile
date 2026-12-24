@@ -13,11 +13,15 @@ const DARK_PALETTE: DataRainPalette = {
   hot: "#ff3d9a",
 };
 
+const compact = window.innerWidth < 768;
+
 const SiteBackground = () => {
   const { resolvedTheme } = useTheme();
   const palette = resolvedTheme === "light" ? LIGHT_PALETTE : DARK_PALETTE;
 
-  return <DataRain palette={palette} />;
+  return (
+    <DataRain palette={palette} count={compact ? 220 : 420} autopilot={false} />
+  );
 };
 
 export default SiteBackground;

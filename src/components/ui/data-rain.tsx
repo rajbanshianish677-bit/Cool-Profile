@@ -24,7 +24,7 @@ type RGB = readonly [number, number, number];
 
 /* ───────────────────────────── constants ───────────────────────────── */
 
-const MAX = 7000; // particle capacity
+const MAX = 2500; // particle capacity
 const L = 19; // history points per particle
 const STEP = 1 / 60; // fixed physics step
 const PUFFS = 32; // vortex pool size
@@ -127,7 +127,6 @@ const WAVE_2 = makeWave(900, 3.4, 0.35, 4.2, 10);
 export default function DataRain(props: DataRainProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLCanvasElement | null>(null);
-  const bloomRef = useRef<HTMLCanvasElement | null>(null);
   const propsRef = useRef<DataRainProps>(props);
   const apiRef = useRef<EngineApi | null>(null);
   propsRef.current = props;
@@ -135,11 +134,9 @@ export default function DataRain(props: DataRainProps) {
   useEffect(() => {
     const root = rootRef.current;
     const main = mainRef.current;
-    const bloom = bloomRef.current;
-    if (!root || !main || !bloom) return undefined;
+    if (!root || !main) return undefined;
     const ctx = main.getContext("2d");
-    const bctx = bloom.getContext("2d");
-    if (!ctx || !bctx) return undefined;
+    if (!ctx) return undefined;
 
     const reduced =
       typeof window.matchMedia === "function" &&
@@ -154,8 +151,6 @@ export default function DataRain(props: DataRainProps) {
     let w = 0;
     let h = 0;
     let dpr = 1;
-    let bw = 1;
-    let bh = 1;
 
     /* particles (allocated once) */
     const px = new Float32Array(MAX);
@@ -227,7 +222,6 @@ export default function DataRain(props: DataRainProps) {
     let raf = 0;
     let last = 0;
     let acc = 0;
-    let frameEma = 16.7;
     let workEma = 4;
     let slowFrames = 0;
     let fastFrames = 0;
@@ -313,10 +307,6 @@ export default function DataRain(props: DataRainProps) {
         hx[base + k] = x;
         hy[base + k] = y;
       }
-    };
-
-    const seedAll = (): void => {
-      for (let i = 0; i < MAX; i++) seedParticle(i, true);
     };
 
     const setActive = (n: number, uniform: boolean): void => {
@@ -701,10 +691,6 @@ export default function DataRain(props: DataRainProps) {
         }
         ctx.stroke();
       }
-
-      /* bloom: quarter-res copy, blurred by CSS */
-      bctx.clearRect(0, 0, bw, bh);
-      bctx.drawImage(main, 0, 0, bw, bh);
     };
 
     /* ─────────────── lifecycle helpers ─────────────── */
@@ -716,7 +702,6 @@ export default function DataRain(props: DataRainProps) {
 
     const rebuildStatic = (): void => {
       // reduced motion: parked cursor, pre-simulated field, ONE frame
-      seedAll();
       active = 0;
       applyCount(true);
       pointerActive = true;
@@ -732,7 +717,7 @@ export default function DataRain(props: DataRainProps) {
       prevSrc = 2;
       aCount = 0;
       pAlive.fill(0);
-      presim(3);
+      presim(0.4);
       render();
     };
 
@@ -740,8 +725,8 @@ export default function DataRain(props: DataRainProps) {
       const rect = root.getBoundingClientRect();
       const nw = Math.max(1, rect.width || window.innerWidth);
       const nh = Math.max(1, rect.height || window.innerHeight);
-      let d = Math.min(window.devicePixelRatio || 1, 2);
-      if (nw * nh * d * d > 4.5e6) d = Math.sqrt(4.5e6 / (nw * nh));
+      let d = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (nw * nh * d * d > 2.5e6) d = Math.sqrt(2.5e6 / (nw * nh));
       if (nw === w && nh === h && d === dpr) return;
 
       w = nw;
@@ -749,12 +734,6 @@ export default function DataRain(props: DataRainProps) {
       dpr = d;
       main.width = Math.max(1, Math.round(w * dpr));
       main.height = Math.max(1, Math.round(h * dpr));
-      bw = Math.max(1, Math.ceil(w / 4));
-      bh = Math.max(1, Math.ceil(h / 4));
-      bloom.width = bw;
-      bloom.height = bh;
-      bctx.imageSmoothingEnabled = true;
-      bctx.imageSmoothingQuality = "medium";
 
       if (!initialised) return;
 
@@ -794,6 +773,11 @@ export default function DataRain(props: DataRainProps) {
     const frame = (now: number): void => {
       if (disposed) return;
       const dtRaw = Math.max(0, now - last);
+      // Cap the background to ~30fps; it is decorative and scroll stays 60fps.
+      if (dtRaw < 24) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       last = now;
       acc += Math.min(0.05, dtRaw / 1000);
 
@@ -808,15 +792,14 @@ export default function DataRain(props: DataRainProps) {
       if (n > 0) render();
       const work = performance.now() - t0;
 
-      /* adaptive quality (dpr never changes at runtime) */
+      /* adaptive quality based on frame work, not capped frame interval */
       if (dtRaw > 0 && dtRaw < 100) {
-        frameEma += (dtRaw - frameEma) * 0.05;
         workEma += (work - workEma) * 0.05;
       }
-      if (frameEma > 20) {
+      if (workEma > 9) {
         slowFrames++;
         fastFrames = 0;
-      } else if (frameEma < 18.5 && workEma < 12) {
+      } else if (workEma < 4) {
         fastFrames++;
         slowFrames = 0;
       } else {
@@ -856,7 +839,6 @@ export default function DataRain(props: DataRainProps) {
 
     resize();
     buildStyles();
-    seedAll();
     applyCount(true);
     cx = pcx = tgtX = w * 0.5;
     cy = pcy = tgtY = h * 0.5;
@@ -880,7 +862,7 @@ export default function DataRain(props: DataRainProps) {
       initialised = true;
       rebuildStatic();
     } else {
-      presim(2.5);
+      presim(0.3);
       render();
       initialised = true;
       live = true;
@@ -925,10 +907,7 @@ export default function DataRain(props: DataRainProps) {
 
   return (
     <div ref={rootRef} className={cls} aria-hidden="true">
-      <canvas ref={bloomRef} className="dr-bloom" />
       <canvas ref={mainRef} className="dr-main" />
-      <div className="dr-vignette" />
-      <div className="dr-grain" />
     </div>
   );
 }

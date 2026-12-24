@@ -49,13 +49,7 @@ const ProjectCard = ({
 
       <div className="mt-3 flex items-center gap-4 px-1.5">
         {techStack.map((tech) => (
-          <TechIcon
-            key={tech.name}
-            item={tech}
-            className="h-5 w-5"
-            showTooltip
-            showLabel
-          />
+          <TechIcon key={tech.name} item={tech} className="h-5 w-5" showLabel />
         ))}
       </div>
 

@@ -1,24 +1,13 @@
 import { cn } from "@/lib/utils";
 import type { TechItem } from "@/data/tech";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 type TechIconProps = {
   item: TechItem;
   className?: string;
-  showTooltip?: boolean;
   showLabel?: boolean;
 };
 
-const TechIcon = ({
-  item,
-  className,
-  showTooltip = false,
-  showLabel = false,
-}: TechIconProps) => {
+const TechIcon = ({ item, className, showLabel = false }: TechIconProps) => {
   if (!item.icon) {
     return showLabel ? (
       <span className="text-xs font-medium text-muted-foreground">
@@ -26,8 +15,11 @@ const TechIcon = ({
       </span>
     ) : null;
   }
-  const icon = (
-    <span className="relative inline-flex shrink-0 cursor-default">
+  return (
+    <span
+      className="relative inline-flex shrink-0 cursor-default"
+      title={item.name}
+    >
       <img
         src={item.icon}
         alt={item.name}
@@ -41,17 +33,6 @@ const TechIcon = ({
         />
       ) : null}
     </span>
-  );
-
-  if (!showTooltip) return icon;
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{icon}</TooltipTrigger>
-      <TooltipContent sideOffset={5}>
-        <p className="text-xs">{item.name}</p>
-      </TooltipContent>
-    </Tooltip>
   );
 };
 
