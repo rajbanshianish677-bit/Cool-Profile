@@ -38,13 +38,13 @@ const Hero = () => {
               src={`${import.meta.env.BASE_URL}images/anish.webp`}
               alt="Anish Rajbanshi"
               decoding="async"
-              width={144}
-              height={144}
-              className="block h-30 w-30 shrink-0 object-cover object-center sm:h-36 sm:w-36"
+              width={176}
+              height={176}
+              className="block h-36 w-36 shrink-0 object-cover object-center sm:h-44 sm:w-44"
             />
           </div>
           <div className="flex flex-col justify-center gap-2">
-            <h1 className="text-[26px] font-medium leading-tight tracking-tight text-foreground sm:text-[28px]">
+            <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl md:text-[2.6rem]">
               Anish Rajbanshi
             </h1>
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
