@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { FadeIn } from "./helpers/FadeIn";
 
 const BlogSection = () => {
+  if (blogs.length === 0) return null;
   // pinned first, then newest first, top 2
   const recentBlogs = [...blogs]
     .sort((a, b) => {

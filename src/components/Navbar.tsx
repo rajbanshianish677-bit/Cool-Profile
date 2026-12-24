@@ -5,11 +5,7 @@ import { useTheme } from "next-themes";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-const navItems = [
-  { href: "/projects", label: "Projects" },
-  { href: "/opensource", label: "Contributions" },
-  { href: "/blogs", label: "Blogs" },
-];
+const navItems = [{ href: "/projects", label: "Projects" }];
 
 const themes = [
   { theme: "system", icon: TvMinimal },
@@ -77,7 +73,7 @@ const Navbar = () => {
             className="shrink-0 whitespace-nowrap text-lg font-normal text-foreground transition-opacity hover:opacity-80 sm:text-xl"
             style={{ fontFamily: "Amsterdam Handwriting" }}
           >
-            @Sameerkhan
+            Anish Rajbanshi
           </Link>
 
           {/* Desktop Navigation Links */}

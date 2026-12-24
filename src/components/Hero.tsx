@@ -26,8 +26,8 @@ const Hero = () => {
         >
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
-              src={`${import.meta.env.BASE_URL}images/sam.webp`}
-              alt="profile"
+              src={`${import.meta.env.BASE_URL}images/anish.webp`}
+              alt="Anish Rajbanshi"
               decoding="async"
               width={144}
               height={144}
@@ -36,7 +36,7 @@ const Hero = () => {
           </div>
           <div className="flex flex-col justify-center gap-3">
             <h1 className="text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
-              Sameer Khan
+              Anish Rajbanshi
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
@@ -61,13 +61,14 @@ const Hero = () => {
 
         <motion.div variants={itemVariants} className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
-            Data Engineer/Analyst -{" "}
+            Cybersecurity &amp; Networking Student -{" "}
             <span className="font-light text-muted-foreground">
-              Yep, that sounds boring.
+              BCS CSNT (Hons), Lincoln International College, Nepal.
             </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Anyway...i like creating automated systems, and specialised in{" "}
+            "Curiosity drives learning." I build networks, Linux labs, and
+            software. Focused on{" "}
             <span className="inline align-middle">
               {skills.map((skill) => (
                 <span
@@ -79,7 +80,7 @@ const Hero = () => {
                 </span>
               ))}
             </span>{" "}
-            also exploring Arch Linux & Rust recently.
+            Open to internships and collaborations, based in Kathmandu, Nepal.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -92,7 +93,7 @@ const Hero = () => {
               />
             </Link>
             <a
-              href="/Sameer_DE.pdf"
+              href="/Anish_Rajbanshi_CV.pdf"
               target="_blank"
               rel="noreferrer"
               className="btn-glass"

@@ -25,7 +25,9 @@ const Blog = () => {
       >
         <h1 className="text-[26px] font-normal tracking-tight">All Blogs</h1>
         <p className="text-sm text-muted-foreground">
-          I like documenting things along the way -
+          {blogs.length === 0
+            ? "No posts yet. Notes from labs and projects will appear here."
+            : "I like documenting things along the way -"}
         </p>
       </FadeIn>
       <div className="mt-4 flex flex-col gap-4">

@@ -5,6 +5,7 @@ import OpenSourceCard from "./OpenSourceCard";
 import { FadeIn } from "./helpers/FadeIn";
 
 const OpenSourceSection = () => {
+  if (openSourceProjects.length === 0) return null;
   const preview = openSourceProjects.slice(0, 4);
 
   return (

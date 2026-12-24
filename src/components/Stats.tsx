@@ -789,7 +789,7 @@ const Stats = () => (
   <section id="stats" className="w-full space-y-4">
     <p className="section-title">GitHub Activity</p>
     <GitHubActivity
-      username="voidd-sam"
+      username="rajbanshianish677-bit"
       cellSize={11}
       months={12}
       accent={[

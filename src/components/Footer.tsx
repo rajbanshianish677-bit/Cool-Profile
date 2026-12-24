@@ -7,7 +7,7 @@ const Footer = () => {
             Designed & Developed by
           </span>
           <span className="text-[13px] font-medium tracking-tight text-foreground">
-            Sameer Khan
+            Anish Rajbanshi
           </span>
         </p>
       </footer>

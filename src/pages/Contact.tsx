@@ -28,9 +28,9 @@ const Contact = () => {
           </FadeIn>
           <FadeIn delay={0.15}>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-              I'm always open to discussing new projects, creative ideas, or
-              opportunities to be part of your visions. Whether you have a
-              question or just want to say hi, feel free to drop a message!
+              Open to internships and collaborations in cybersecurity,
+              networking, Linux, AI, and software. Based in Kathmandu, Nepal —
+              reach me on any channel here.
             </p>
           </FadeIn>
         </div>
