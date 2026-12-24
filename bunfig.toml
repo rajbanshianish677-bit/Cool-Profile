@@ -1,0 +1,10 @@
+[fmt]
+# src/data/blog.ts parses frontmatter line by line; bun fmt would expand tags arrays.
+ignorePatterns = ["src/data/blogs/*.md"]
+
+[lint]
+# typeAware = true   # also run the rules that need types
+
+[lint.rules]
+# "no-console" = "warn"
+# "eqeqeq" = ["error", "smart"]
