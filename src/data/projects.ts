@@ -15,6 +15,7 @@ export interface Project {
 }
 
 const gh = (repo: string) => `https://github.com/rajbanshianish677-bit/${repo}`;
+const org = (repo: string) => `https://github.com/Byte-Quill/${repo}`;
 
 export const projects: Project[] = [
   {
@@ -40,74 +41,21 @@ export const projects: Project[] = [
     githubLink: gh("tic-tac-game"),
   },
   {
-    name: "Flowers",
-    imgSrc: "/projects/flowers.svg",
+    name: "Smart CCTV — Face Recognition Security System",
+    imgSrc: "/projects/smart-cctv.svg",
     description:
-      "A premium interactive generative flower gallery hand-coded from SVG paths, gradients, and filters.",
+      "Real-time facial recognition surveillance: identify family members, detect intruders, and trigger alerts — using nothing more than a webcam.",
     about:
-      "An interactive generative flower gallery built entirely from SVG paths, gradients, and filters — no images, no frameworks, no external requests.",
+      "A Byte-Quill project: real-time facial recognition surveillance with a webcam. Runs on PC, Raspberry Pi 5, and ESP32-CAM, built with Python 3.12+ and OpenCV, covered by 40 passing tests.",
     features: [
-      "Generative flowers drawn with SVG geometry.",
-      "No images, frameworks, or external requests.",
-      "Live at GitHub Pages.",
+      "Real-time face recognition from a webcam.",
+      "Identify family members and detect intruders.",
+      "Runs on PC, Raspberry Pi 5, and ESP32-CAM.",
+      "Python 3.12+ with OpenCV, 40 tests passing.",
     ],
-    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
-    liveLink: "https://rajbanshianish677-bit.github.io/flowers/",
-    githubLink: gh("flowers"),
-  },
-  {
-    name: "MY-Portfolio",
-    imgSrc: "/projects/my-portfolio.svg",
-    description:
-      "Personal portfolio website with an editorial layout, built with vanilla HTML, CSS, and JavaScript.",
-    about:
-      "The original Anish Rajbanshi portfolio: a single-page site with about, education, projects, skills, journey, FAQ, and contact sections. No frameworks or build step.",
-    features: [
-      "Vanilla HTML, CSS, and JavaScript — no build step.",
-      "Responsive layout with mobile menu and reduced-motion support.",
-      "Contact form wired to Formspree.",
-    ],
-    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
-    liveLink: "https://portfolio.anishrajbanshi.com.np",
-    githubLink: gh("MY-Portfolio"),
-  },
-  {
-    name: "Book — Library Management System",
-    imgSrc: "/projects/book.svg",
-    description:
-      "Full-featured library management system in Python and Flask with CLI and web interfaces.",
-    about:
-      "A library management system with two interfaces: an interactive terminal CLI and a responsive web dashboard with real-time statistics.",
-    features: [
-      "CLI and web interfaces in one system.",
-      "Web dashboard with real-time statistics.",
-      "Built with Python and Flask.",
-    ],
-    techStack: [
-      projectTech.python,
-      projectTech.flask,
-      projectTech.html,
-      projectTech.css,
-      projectTech.javascript,
-    ],
-    liveLink: gh("book"),
-    githubLink: gh("book"),
-  },
-  {
-    name: "PyFile Manager",
-    imgSrc: "/projects/py.svg",
-    description:
-      "Cross-platform file manager in Python with tkinter — no external dependencies.",
-    about:
-      "A simple GUI file manager built with Python's standard library: tkinter for the interface and shutil/os for file operations.",
-    features: [
-      "Browse files and folders in a two-pane layout.",
-      "Back / forward / up / home navigation.",
-      "No external dependencies — standard library only.",
-    ],
-    techStack: [projectTech.python, projectTech.tkinter],
-    liveLink: gh("py"),
-    githubLink: gh("py"),
+    techStack: [projectTech.python, projectTech.opencv, projectTech.ai],
+    liveLink: org("smart_cctv"),
+    githubLink: org("smart_cctv"),
   },
   {
     name: "Caesar Cipher",
@@ -124,22 +72,6 @@ export const projects: Project[] = [
     techStack: [projectTech.python, projectTech.html, projectTech.javascript],
     liveLink: gh("caser-cipher"),
     githubLink: gh("caser-cipher"),
-  },
-  {
-    name: "Vercel Plugin",
-    imgSrc: "/projects/vercel-plugin.svg",
-    description:
-      "Comprehensive Vercel ecosystem plugin with a relational knowledge graph, skills, and specialized agents.",
-    about:
-      "A plugin that turns any AI agent into a Vercel expert: relational knowledge graph, skills for every major product, specialized agents, and Vercel conventions. Supported on Claude Code, Cursor, and GitHub Copilot CLI.",
-    features: [
-      "Relational knowledge graph of the Vercel ecosystem.",
-      "Skills and agents for major Vercel products.",
-      "Works across Claude Code, Cursor, and Copilot CLI.",
-    ],
-    techStack: [projectTech.typescript, projectTech.javascript],
-    liveLink: "https://vercel.com/docs/agent-resources/vercel-plugin",
-    githubLink: gh("vercel-plugin"),
   },
   {
     name: "Password Vault + Strength Checker",
@@ -163,18 +95,79 @@ export const projects: Project[] = [
     githubLink: gh("password-strength"),
   },
   {
-    name: "OOP Study Project",
-    imgSrc: "/projects/opp.svg",
-    description: "C++ OOP study project.",
+    name: "Digital Library Management System",
+    imgSrc: "/projects/library-management.svg",
+    description:
+      "Library management system in PHP & MySQL/MariaDB — lightweight, server-rendered, for physical books.",
     about:
-      "A study project for object-oriented programming, spanning C++, Python, and Prolog.",
+      "A Byte-Quill project: lightweight, server-rendered library software for physical books, designed for PHP 8.x with MySQL/MariaDB. Public catalog with search and availability filters, book detail pages with borrow/reserve actions, and login/register accounts.",
     features: [
-      "OOP concepts practiced across C++ and Python.",
-      "Study project repo: opp.",
+      "Public catalog with search, availability filter, and book cards.",
+      "Book detail pages with metadata and borrow/reserve actions.",
+      "Login and register account pages.",
+      "PHP 8.x + MySQL/MariaDB, shared-hosting friendly.",
     ],
-    techStack: [projectTech.cpp, projectTech.python, projectTech.prolog],
-    liveLink: gh("opp"),
-    githubLink: gh("opp"),
+    techStack: [
+      projectTech.php,
+      projectTech.mysql,
+      projectTech.html,
+      projectTech.css,
+      projectTech.javascript,
+    ],
+    liveLink: org("library-management-system"),
+    githubLink: org("library-management-system"),
+  },
+  {
+    name: "File Manager",
+    imgSrc: "/projects/file-manager.svg",
+    description:
+      "A modern, cross-platform file management system with a GUI, built with Python 3, Tkinter, and ttkbootstrap.",
+    about:
+      "A Byte-Quill project: a modern cross-platform GUI file manager built with Python 3, Tkinter, and ttkbootstrap — sortable icon-rich list views, places sidebar, breadcrumbs, type-ahead, and live recursive search.",
+    features: [
+      "Browse in a sortable, icon-rich list view.",
+      "Places sidebar with recent folders and mounted volumes.",
+      "Breadcrumb navigation, type-ahead, and live recursive search.",
+    ],
+    techStack: [
+      projectTech.python,
+      projectTech.tkinter,
+      projectTech.ttkbootstrap,
+    ],
+    liveLink: org("file-manager"),
+    githubLink: org("file-manager"),
+  },
+  {
+    name: "Flowers",
+    imgSrc: "/projects/flowers.svg",
+    description:
+      "A premium interactive generative flower gallery hand-coded from SVG paths, gradients, and filters.",
+    about:
+      "An interactive generative flower gallery built entirely from SVG paths, gradients, and filters — no images, no frameworks, no external requests.",
+    features: [
+      "Generative flowers drawn with SVG geometry.",
+      "No images, frameworks, or external requests.",
+      "Live at GitHub Pages.",
+    ],
+    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
+    liveLink: "https://rajbanshianish677-bit.github.io/flowers/",
+    githubLink: gh("flowers"),
+  },
+  {
+    name: "Vercel Plugin",
+    imgSrc: "/projects/vercel-plugin.svg",
+    description:
+      "Comprehensive Vercel ecosystem plugin with a relational knowledge graph, skills, and specialized agents.",
+    about:
+      "A plugin that turns any AI agent into a Vercel expert: relational knowledge graph, skills for every major product, specialized agents, and Vercel conventions. Supported on Claude Code, Cursor, and GitHub Copilot CLI.",
+    features: [
+      "Relational knowledge graph of the Vercel ecosystem.",
+      "Skills and agents for major Vercel products.",
+      "Works across Claude Code, Cursor, and Copilot CLI.",
+    ],
+    techStack: [projectTech.typescript, projectTech.javascript],
+    liveLink: "https://vercel.com/docs/agent-resources/vercel-plugin",
+    githubLink: gh("vercel-plugin"),
   },
   {
     name: "Bank System — Advanced OOP Banking",
@@ -191,98 +184,5 @@ export const projects: Project[] = [
     techStack: [projectTech.python, projectTech.oop],
     liveLink: gh("bank-sys"),
     githubLink: gh("bank-sys"),
-  },
-  {
-    name: "Instagram Profile Picture Downloader",
-    imgSrc: "/projects/insta-pp.svg",
-    description:
-      "Lightweight Python script using instaloader to download any Instagram profile picture in full resolution.",
-    about:
-      "A Python script built on instaloader that downloads an Instagram user's profile picture in full resolution, using a local browser cookie session.",
-    features: [
-      "Full-resolution profile picture download.",
-      "Minimal clutter: no geotags, comments, or metadata saved.",
-      "Uses a local browser cookie session.",
-    ],
-    techStack: [projectTech.python],
-    liveLink: gh("insta_pp"),
-    githubLink: gh("insta_pp"),
-  },
-  {
-    name: "Prolog Exercises",
-    imgSrc: "/projects/pro-log.svg",
-    description:
-      "Prolog logic exercises: family relationships and student subject queries.",
-    about:
-      "Prolog exercises covering family relationships (father, mother, grandparent) and student comparisons — who studies AI, who shares a subject.",
-    features: [
-      "Family relationship facts and queries.",
-      "Student subject comparison queries.",
-    ],
-    techStack: [projectTech.prolog],
-    liveLink: gh("pro-log"),
-    githubLink: gh("pro-log"),
-  },
-  {
-    name: "Programming Practicals",
-    imgSrc: "/projects/pop-practical.svg",
-    description: "Basic knowledge of programming — Python and HTML practicals.",
-    about:
-      "Programming practical exercises covering basic Python and HTML fundamentals.",
-    features: ["Basic programming practicals.", "Python and HTML exercises."],
-    techStack: [projectTech.python, projectTech.html],
-    liveLink: gh("pop-practical2-3"),
-    githubLink: gh("pop-practical2-3"),
-  },
-  {
-    name: "Emu Language Practice",
-    imgSrc: "/projects/emu-language.svg",
-    description: "Assembly language practice repo.",
-    about: "Assembly language practice exercises.",
-    features: ["Assembly language practice."],
-    techStack: [projectTech.assembly],
-    liveLink: gh("emu-language"),
-    githubLink: gh("emu-language"),
-  },
-  {
-    name: "Dataing App Thumbnail",
-    imgSrc: "/projects/dataing-app.svg",
-    description:
-      "Data web UI/UX where we can learn web development and understand how it works.",
-    about:
-      "A data web UI/UX learning project, planned to become fully functional in the future.",
-    features: [
-      "Web UI/UX learning frontend.",
-      "Educational walkthrough of how web apps work.",
-    ],
-    techStack: [projectTech.html, projectTech.python],
-    liveLink: gh("dataing-app-thumnail"),
-    githubLink: gh("dataing-app-thumnail"),
-  },
-  {
-    name: "Tracking App",
-    imgSrc: "/projects/tracking-app.svg",
-    description:
-      "Frontend built to become fully operational — made for educational purposes for web development learners.",
-    about:
-      "A frontend tracking app built for learning web development, planned to become fully functional.",
-    features: [
-      "Educational frontend for web learners.",
-      "Built with HTML, CSS, and JavaScript.",
-    ],
-    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
-    liveLink: gh("Tracking-app"),
-    githubLink: gh("Tracking-app"),
-  },
-  {
-    name: "Valentine",
-    imgSrc: "/projects/valentine.svg",
-    description:
-      "Valentine-themed web app built with JavaScript, CSS, and HTML.",
-    about: "A Valentine-themed interactive web app, live on Vercel.",
-    features: ["Interactive Valentine web experience.", "Live demo on Vercel."],
-    techStack: [projectTech.javascript, projectTech.css, projectTech.html],
-    liveLink: "https://valentine-iota-woad.vercel.app",
-    githubLink: gh("valentine"),
   },
 ];

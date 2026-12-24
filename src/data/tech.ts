@@ -106,6 +106,8 @@ export const projectTech = {
   os: { name: "Operating Systems" },
   typescript: { name: "TypeScript", icon: "/tech/typescript.svg" },
   flask: { name: "Flask" },
+  opencv: { name: "OpenCV" },
+  ttkbootstrap: { name: "ttkbootstrap" },
   tkinter: { name: "tkinter" },
   prolog: { name: "Prolog" },
   assembly: { name: "Assembly" },
