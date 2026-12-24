@@ -5,15 +5,14 @@ import { BiLink } from "react-icons/bi";
 import TechIcon from "@/components/helpers/TechIcon";
 import { useNavigate, useParams } from "react-router";
 import { FadeIn } from "@/components/helpers/FadeIn";
+import { slugify } from "@/lib/slug";
 
 const h2 = "mb-4 text-[19px] font-normal tracking-tight";
 
 const ProjectDetail = () => {
   const navigate = useNavigate();
   const { slug } = useParams();
-  const project = projects.find(
-    (p) => p.name.toLowerCase().replace(/\s+/g, "-") === slug,
-  );
+  const project = projects.find((p) => slugify(p.name) === slug);
 
   if (!project) {
     return (
@@ -66,9 +65,11 @@ const ProjectDetail = () => {
         </FadeIn>
         <FadeIn delay={0.2}>
           <img
-            className="w-full rounded-[14px] border border-white/10"
+            className="aspect-video w-full rounded-[14px] border border-white/10 object-cover"
             src={project.imgSrc}
             alt={project.name}
+            width={640}
+            height={360}
             loading="lazy"
           />
         </FadeIn>

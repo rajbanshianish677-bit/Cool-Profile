@@ -5,6 +5,9 @@ import { navState } from "@/lib/navState";
 // How far each page was scrolled (remembered per history entry)
 const positions = new Map<string, number>();
 
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export default function ScrollToTop() {
   const location = useLocation();
   const navType = useNavigationType();
@@ -35,7 +38,7 @@ export default function ScrollToTop() {
   }, []);
 
   // Runs before the browser paints, so there is no visible scrolling
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     keyRef.current = location.key;
 
     // Opening a new page: jump to the top instantly

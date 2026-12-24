@@ -13,7 +13,7 @@ const DARK_PALETTE: DataRainPalette = {
   hot: "#ff3d9a",
 };
 
-const compact = window.innerWidth < 768;
+const compact = typeof window !== "undefined" && window.innerWidth < 768;
 
 const SiteBackground = () => {
   const { resolvedTheme } = useTheme();

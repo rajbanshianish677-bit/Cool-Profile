@@ -13,12 +13,16 @@ const SocialIcon = ({ icon, darkIcon, alt, className }: SocialIconProps) => {
       <img
         src={icon}
         alt={alt}
+        width={28}
+        height={28}
         className={cn("block", className, darkIcon ? "dark:hidden" : "")}
       />
       {darkIcon ? (
         <img
           src={darkIcon}
           alt={alt}
+          width={28}
+          height={28}
           className={cn("hidden", className, "dark:block")}
         />
       ) : null}

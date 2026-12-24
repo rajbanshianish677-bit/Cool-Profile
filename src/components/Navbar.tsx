@@ -2,6 +2,7 @@ import { Menu, Moon, Sun, TvMinimal, X } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
+import { prefetchRoute } from "@/lib/prefetch";
 
 const navItems = [{ href: "/projects", label: "Projects" }];
 
@@ -118,6 +119,8 @@ const Navbar = () => {
                 <Link
                   key={label}
                   to={href}
+                  onMouseEnter={() => prefetchRoute(href)}
+                  onFocus={() => prefetchRoute(href)}
                   className="nav-link relative whitespace-nowrap !px-3 !py-2 !text-base !font-light"
                   data-active={isActive}
                 >
@@ -178,6 +181,8 @@ const Navbar = () => {
               key={label}
               to={href}
               onClick={() => setIsOpen(false)}
+              onMouseEnter={() => prefetchRoute(href)}
+              onFocus={() => prefetchRoute(href)}
               className="nav-link !rounded-xl !px-3 !py-2.5 !text-base"
               data-active={location.pathname.startsWith(href)}
             >

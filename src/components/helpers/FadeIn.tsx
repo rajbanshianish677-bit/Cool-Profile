@@ -29,23 +29,22 @@ export function FadeIn({
   // (The very first page load is also "POP", so we only skip after the first in-app navigation.)
   const skip = navType === NavigationType.Pop && navState.hasNavigated;
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(skip);
+  // Start visible so prerendered HTML is readable without JS.
+  const [shown, setShown] = useState(true);
 
   useEffect(() => {
-    if (shown) return;
-    if (skip) {
-      setShown(true);
-      return;
-    }
+    if (skip) return;
     const el = ref.current;
     if (!el) return;
     if (
       typeof IntersectionObserver === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      setShown(true);
       return;
     }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    setShown(false);
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -57,7 +56,7 @@ export function FadeIn({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [shown, skip]);
+  }, [skip]);
 
   return (
     <div

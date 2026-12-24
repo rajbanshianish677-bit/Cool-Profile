@@ -23,12 +23,16 @@ const TechIcon = ({ item, className, showLabel = false }: TechIconProps) => {
       <img
         src={item.icon}
         alt={item.name}
+        width={20}
+        height={20}
         className={cn("block", className, item.darkIcon ? "dark:hidden" : "")}
       />
       {item.darkIcon ? (
         <img
           src={item.darkIcon}
           alt={item.name}
+          width={20}
+          height={20}
           className={cn("hidden", className, "dark:block")}
         />
       ) : null}

@@ -1,15 +1,5 @@
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import {
-  AnimatePresence,
-  animate,
-  motion,
-  useReducedMotion,
-  type Transition,
-} from "motion/react";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -19,16 +9,16 @@ export type Contribution = {
   level: ContributionLevel;
 };
 
-export type RepoContribution = {
+type Repo = {
   name: string;
   count: number;
-  logo?: React.ReactNode;
-  href?: string;
+  href: string;
+  avatarUrl?: string;
 };
 
 type GithubApiResponse = {
-  contributions: Contribution[];
-  repos: Array<{
+  contributions?: Contribution[];
+  repos?: Array<{
     name: string;
     count: number;
     href: string;
@@ -37,37 +27,10 @@ type GithubApiResponse = {
   error?: string;
 };
 
-// ─── Constants ────────────────────────────────────────────────────────────────
-
-const DEFAULT_ACCENT = "var(--github-level-4)";
-const DEFAULT_CELL_SIZE = 9;
-const DEFAULT_LABEL = "Top repositories:";
-const DEFAULT_MONTHS = 12;
-const WEEKS_PER_MONTH = 365.25 / 12 / 7;
-const STACK_LIMIT = 4;
-const MIN_CARD_WIDTH = 300;
-const MIN_LABEL_WEEKS = 3;
-const CARD_PADDING = 28;
-
-const gapFor = (cellSize: number) => Math.max(2, Math.round(cellSize / 4));
-const weeksFor = (months: number) =>
-  Math.max(1, Math.ceil(months * WEEKS_PER_MONTH));
-
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-const SPRING = { type: "spring", bounce: 0.2, duration: 0.62 } as const;
-const HEADER_SPRING = { ...SPRING, bounce: 0.45 } as const;
-const ROW_SPRING = { ...SPRING, bounce: 0.26, delay: 0.08 } as const;
-const ROW_OFFSET = 16;
-const CELL_FADE = { duration: 0.2, ease: EASE_OUT } as const;
-const TOOLTIP_FADE = { duration: 0.14, ease: EASE_OUT } as const;
-const TOOLTIP_EDGE = 8;
-const COLUMN_STAGGER = 0.012;
-const LABEL_BLUR = 4;
-const LABEL_REVEAL = { duration: 0.4, ease: EASE_OUT } as const;
-
-const LEVELS = [0, 1, 2, 3, 4] as const;
-
-const MONTH_NAMES = [
+const CELL = 11;
+const GAP = 3;
+const WEEKS = 53;
+const MONTHS = [
   "Jan",
   "Feb",
   "Mar",
@@ -81,54 +44,19 @@ const MONTH_NAMES = [
   "Nov",
   "Dec",
 ];
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function toMonthLabels(weeks: Contribution[][]) {
-  const labels: (string | null)[] = weeks.map(() => null);
-  const monthAt = (index: number) => weeks[index]?.[0]?.date.slice(5, 7);
-
-  let start = 0;
-  for (let i = 1; i <= weeks.length; i++) {
-    if (i < weeks.length && monthAt(i) === monthAt(start)) continue;
-    // Always label the last (current/partial) month; require MIN_LABEL_WEEKS for others
-    const isLastGroup = i === weeks.length;
-    if (isLastGroup || i - start >= MIN_LABEL_WEEKS) {
-      labels[start] = MONTH_NAMES[Number(monthAt(start)) - 1] ?? null;
-    }
-    start = i;
-  }
-
-  return labels;
-}
-
 const LEVEL_OPACITY: Record<ContributionLevel, number> = {
-  0: 0,
+  0: 1,
   1: 0.3,
   2: 0.52,
   3: 0.76,
   4: 1,
 };
 
-type LevelStyle = { backgroundColor: string; opacity: number };
-type HoveredDay = { day: Contribution; x: number; y: number };
-
-const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
-
-function describeDay({ count, date }: Contribution) {
-  const noun = count === 1 ? "contribution" : "contributions";
-  return `${count} ${noun} on ${DATE_FORMAT.format(new Date(`${date}T00:00:00`))}`;
-}
-
-function emptyDays(weeks: number): Contribution[] {
+function emptyDays(): Contribution[] {
   const today = new Date();
-  return Array.from({ length: weeks * 7 }, (_, i) => {
+  return Array.from({ length: WEEKS * 7 }, (_, i) => {
     const date = new Date(today);
-    date.setDate(date.getDate() - (weeks * 7 - 1 - i));
+    date.setDate(date.getDate() - (WEEKS * 7 - 1 - i));
     return {
       date: date.toISOString().slice(0, 10),
       count: 0,
@@ -137,46 +65,41 @@ function emptyDays(weeks: number): Contribution[] {
   });
 }
 
-function toScale(accent: string | string[]): LevelStyle[] {
-  if (typeof accent === "string") {
-    return LEVELS.map((level) => ({
-      backgroundColor: accent,
-      opacity: LEVEL_OPACITY[level],
-    }));
-  }
-
-  const colors = accent.length > 4 ? accent : ["transparent", ...accent];
-  return LEVELS.map((level) => {
-    const color = colors[level] ?? colors.at(-1) ?? "transparent";
-    return { backgroundColor: color, opacity: color === "transparent" ? 0 : 1 };
-  });
-}
-
-function toWeeks(contributions: Contribution[]) {
+function toWeeks(days: Contribution[]): Contribution[][] {
   const weeks: Contribution[][] = [];
-  for (let i = 0; i < contributions.length; i += 7) {
-    weeks.push(contributions.slice(i, i + 7));
+  for (let i = 0; i < days.length; i += 7) {
+    weeks.push(days.slice(i, i + 7));
   }
   return weeks;
 }
 
-// ─── Hooks ────────────────────────────────────────────────────────────────────
+function monthLabels(weeks: Contribution[][]) {
+  const firstMonth = (w: Contribution[] | undefined) =>
+    w?.[0]?.date.slice(5, 7);
+  const labels: Array<{ index: number; name: string }> = [];
+  let start = 0;
+  for (let i = 1; i <= weeks.length; i++) {
+    if (i < weeks.length && firstMonth(weeks[i]) === firstMonth(weeks[start])) {
+      continue;
+    }
+    if (i === weeks.length || i - start >= 3) {
+      const name = MONTHS[Number(firstMonth(weeks[start])) - 1];
+      if (name) labels.push({ index: start, name });
+    }
+    start = i;
+  }
+  return labels;
+}
 
-function useGitHubUser(
-  login?: string,
-  onStateChange?: (loading: boolean, error: boolean) => void,
-) {
-  const [data, setData] = React.useState<{
-    contributions: Contribution[];
-    repos: RepoContribution[];
-    username: string;
-  }>();
+function useGitHubUser(login: string) {
+  const [state, setState] = React.useState<{
+    contributions?: Contribution[];
+    repos?: Repo[];
+    error?: boolean;
+  }>({});
 
   React.useEffect(() => {
-    if (!login) return;
     let active = true;
-    onStateChange?.(true, false);
-
     fetch(`/api/github?username=${encodeURIComponent(login)}`)
       .then(async (res) => {
         const json = (await res
@@ -194,638 +117,160 @@ function useGitHubUser(
           !Array.isArray(json.contributions) ||
           json.contributions.length === 0
         ) {
-          onStateChange?.(false, true);
-        } else {
-          const reposMapped = (Array.isArray(json.repos) ? json.repos : []).map(
-            (r) => ({
-              name: r.name,
-              count: r.count,
-              href: r.href,
-              logo: r.avatarUrl ? (
-                <img
-                  src={r.avatarUrl}
-                  alt=""
-                  className="size-full object-cover rounded-full ring-1 ring-border/50"
-                  width="24"
-                  height="24"
-                />
-              ) : undefined,
-            }),
-          );
-
-          setData({
-            contributions: json.contributions,
-            repos: reposMapped,
-            username: login,
-          });
-          onStateChange?.(false, false);
+          setState({ error: true });
+          return;
         }
+        setState({
+          contributions: json.contributions,
+          repos: Array.isArray(json.repos) ? json.repos : [],
+        });
       })
-      .catch((err: unknown) => {
-        console.warn(
-          `Could not load @${login}:`,
-          err instanceof Error ? err.message : err,
-        );
-        if (active) onStateChange?.(false, true);
+      .catch(() => {
+        if (active) setState({ error: true });
       });
-
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [login]);
 
-  return data;
+  return state;
 }
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
-const Tooltip = ({
-  hovered,
-  reduceMotion,
-}: {
-  hovered: HoveredDay;
-  reduceMotion: boolean | null;
-}) => {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [left, setLeft] = React.useState(hovered.x);
-
-  React.useLayoutEffect(() => {
-    const half = (ref.current?.offsetWidth ?? 0) / 2;
-    const edge = TOOLTIP_EDGE + half;
-    setLeft(Math.min(Math.max(hovered.x, edge), window.innerWidth - edge));
-  }, [hovered]);
-
-  return createPortal(
-    <div
-      className="pointer-events-none fixed z-50"
-      style={{
-        left,
-        top: hovered.y,
-        transform: "translate(-50%, calc(-100% - 8px))",
-      }}
-    >
-      <motion.div
-        ref={ref}
-        className="whitespace-nowrap rounded-lg bg-popover px-2 py-1 text-[11px] font-medium text-popover-foreground border border-border shadow-none"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-        transition={reduceMotion ? { duration: 0 } : TOOLTIP_FADE}
-      >
-        {describeDay(hovered.day)}
-      </motion.div>
-    </div>,
-    document.body,
-  );
-};
-
-const ContributionGrid = ({
+function ActivityGrid({
   contributions,
-  scale,
-  cellSize,
-  months,
-  showMonths,
   label,
-  reduceMotion,
-  gridKey,
 }: {
   contributions: Contribution[];
-  scale: LevelStyle[];
-  cellSize: number;
-  months: number;
-  showMonths: boolean;
   label: string;
-  reduceMotion: boolean | null;
-  gridKey?: string;
-}) => {
-  const weeks = React.useMemo(() => toWeeks(contributions), [contributions]);
-  const gap = gapFor(cellSize);
-  const [hovered, setHovered] = React.useState<HoveredDay>();
-  const scrollRef = React.useRef<HTMLDivElement>(null);
-
-  const cap = Math.min(weeks.length, weeksFor(months));
-  const visible = weeks.slice(-cap);
-  const sweepEnd = (visible.length - 1) * COLUMN_STAGGER + CELL_FADE.duration;
-
-  // Scroll to the rightmost (most recent) weeks on mount / data change
-  React.useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const raf = requestAnimationFrame(() => {
-      el.scrollLeft = el.scrollWidth;
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [contributions]);
-
-  // Redirect vertical wheel to horizontal scroll
-  React.useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        e.stopPropagation();
-        el.scrollLeft += e.deltaY;
-      }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
-
-  const hover = React.useCallback(
-    (day: Contribution) => (event: React.PointerEvent) => {
-      const cell = event.currentTarget.getBoundingClientRect();
-      setHovered({ day, x: cell.left + cell.width / 2, y: cell.top });
-    },
-    [],
-  );
+}) {
+  const weeks = toWeeks(contributions);
+  const width = weeks.length * (CELL + GAP) - GAP;
+  const height = 16 + 7 * (CELL + GAP) - GAP;
+  const labels = monthLabels(weeks);
 
   return (
-    <div
-      key={gridKey}
-      data-slot="github-activity-grid"
+    <svg
       role="img"
       aria-label={label}
-      className="relative w-full"
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      className="block max-w-none"
     >
-      {/* Scrollable viewport — only the grid scrolls */}
-      <div
-        ref={scrollRef}
-        data-lenis-prevent="true"
-        className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-        onPointerLeave={() => setHovered(undefined)}
-      >
-        {/* min-w-max keeps all weeks at native size */}
-        <div className="min-w-max">
-          {/* Month name labels row above the grid */}
-          {showMonths && (
-            <motion.div
-              className="flex"
-              style={{ gap, marginBottom: gap }}
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, filter: `blur(${LABEL_BLUR}px)` }
-              }
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              transition={{
-                ...LABEL_REVEAL,
-                delay: reduceMotion ? 0 : sweepEnd,
-              }}
-            >
-              {toMonthLabels(visible).map((month, index) => (
-                <div
-                  key={index}
-                  className="relative h-3 shrink-0"
-                  style={{ width: cellSize }}
-                >
-                  {month && (
-                    <span className="absolute left-0 top-0 text-[11px] leading-none text-muted-foreground font-medium">
-                      {month}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </motion.div>
-          )}
-
-          {/* Contribution cells grid — columns = weeks, rows = days.
-              Only the 53 columns animate; the 371 cells are plain elements (cheap). */}
-          <div className="flex" style={{ gap }}>
-            {visible.map((week, weekIndex) => (
-              <motion.div
-                key={weekIndex}
-                className="flex flex-col"
-                style={{ gap }}
-                initial={reduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{
-                  ...CELL_FADE,
-                  delay: reduceMotion ? 0 : weekIndex * COLUMN_STAGGER,
-                }}
-              >
-                {week.map((day, dayIndex) => (
-                  <div
-                    key={dayIndex}
-                    onPointerEnter={hover(day)}
-                    className="shrink-0 rounded-[2.5px] transition-transform duration-150 hover:scale-[1.18] hover:shadow-[0_0_5px_var(--github-cell-glow)]"
-                    style={{
-                      width: cellSize,
-                      height: cellSize,
-                      backgroundColor: "var(--github-cell-empty)",
-                    }}
-                  >
-                    <div
-                      className="h-full w-full rounded-[2.5px]"
-                      style={scale[day.level] ?? scale[0]}
-                    />
-                  </div>
-                ))}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Hover tooltip — portalled to document.body */}
-      <AnimatePresence>
-        {hovered && (
-          <Tooltip
-            key="tooltip"
-            hovered={hovered}
-            reduceMotion={reduceMotion}
-          />
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-const Avatar = ({
-  repo,
-  layoutId,
-  transition,
-  className,
-}: {
-  repo: RepoContribution;
-  layoutId: string;
-  transition: Transition;
-  className?: string;
-}) => (
-  <motion.span
-    layoutId={layoutId}
-    transition={transition}
-    className={cn(
-      "grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-muted border text-[10px] font-semibold uppercase text-foreground ring-2 ring-background",
-      "[&_img]:size-full [&_img]:object-cover [&_svg]:size-full",
-      className,
-    )}
-  >
-    {repo.logo ?? repo.name.charAt(0)}
-  </motion.span>
-);
-
-const RepoRow = ({
-  repo,
-  layoutId,
-  transition,
-}: {
-  repo: RepoContribution;
-  layoutId: string;
-  transition: Transition;
-}) => {
-  const className =
-    "flex items-center gap-2.5 rounded-lg mx-1.5 px-2 py-1.5 transition-colors hover:bg-muted/80";
-
-  const content = (
-    <>
-      <Avatar repo={repo} layoutId={layoutId} transition={transition} />
-      <span className="flex-1 truncate text-xs text-foreground font-medium">
-        {repo.name}
-      </span>
-      <span className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden
-          className="text-[#e3b341]"
+      {labels.map(({ index, name }) => (
+        <text
+          key={`${index}-${name}`}
+          x={index * (CELL + GAP)}
+          y={10}
+          fontSize={11}
+          fontWeight={500}
+          fill="var(--muted-foreground)"
         >
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-        {repo.count}
-      </span>
-    </>
+          {name}
+        </text>
+      ))}
+      {weeks.map((week, wi) =>
+        week.map((day, di) => (
+          <rect
+            key={`${wi}-${di}`}
+            x={wi * (CELL + GAP)}
+            y={16 + di * (CELL + GAP)}
+            width={CELL}
+            height={CELL}
+            rx={2.5}
+            fill={
+              day.level === 0
+                ? "var(--github-cell-empty)"
+                : `var(--github-level-${day.level})`
+            }
+            opacity={day.level === 0 ? 1 : LEVEL_OPACITY[day.level]}
+          />
+        )),
+      )}
+    </svg>
   );
+}
 
-  return repo.href ? (
-    <a href={repo.href} target="_blank" rel="noreferrer" className={className}>
-      {content}
-    </a>
-  ) : (
-    <div className={className}>{content}</div>
-  );
-};
-
-const Chevron = ({
-  open,
-  transition,
-}: {
-  open: boolean;
-  transition: Transition;
-}) => (
-  <motion.svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-    className="size-5 shrink-0 text-muted-foreground"
-    initial={false}
-    animate={{ rotate: open ? 180 : 0 }}
-    transition={transition}
-  >
-    <circle cx="12" cy="12" r="10" />
-    <path d="m16 10-4 4-4-4" />
-  </motion.svg>
-);
-
-const CountUp = ({
-  value,
-  reduceMotion,
-}: {
-  value: number;
-  reduceMotion: boolean | null;
-}) => {
-  const ref = React.useRef<HTMLSpanElement>(null);
-
-  React.useLayoutEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-    if (reduceMotion || value === 0) {
-      node.textContent = value.toLocaleString();
-      return undefined;
-    }
-    node.textContent = "0";
-    const controls = animate(0, value, {
-      duration: 0.9,
-      ease: "easeOut",
-      onUpdate: (v) => {
-        node.textContent = Math.round(v).toLocaleString();
-      },
-    });
-    return () => controls.stop();
-  }, [value, reduceMotion]);
-
-  return <span ref={ref} />;
-};
-
-// ─── GitHubActivity ───────────────────────────────────────────────────────────
-
-type GitHubActivityProps = React.ComponentProps<"div"> & {
-  username?: string;
-  contributions?: Contribution[];
-  repos?: RepoContribution[];
-  year?: number;
-  accent?: string | string[];
-  cellSize?: number;
-  months?: number;
-  showMonths?: boolean;
-  label?: string;
-  defaultOpen?: boolean;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  onStateChange?: (loading: boolean, error: boolean) => void;
-};
-
-const GitHubActivity = ({
+const Stats = ({
+  username = "rajbanshianish677-bit",
   className,
-  username,
-  contributions: contributionsProp = [],
-  repos: reposProp = [],
-  year,
-  accent = DEFAULT_ACCENT,
-  cellSize = DEFAULT_CELL_SIZE,
-  months = DEFAULT_MONTHS,
-  showMonths = true,
-  label = DEFAULT_LABEL,
-  defaultOpen = false,
-  open: openProp,
-  onOpenChange,
-  onStateChange,
-  style,
-  ...props
-}: GitHubActivityProps) => {
-  const reduceMotion = useReducedMotion();
-  const uid = React.useId();
-  const [openState, setOpenState] = React.useState(defaultOpen);
-  const [fetchError, setFetchError] = React.useState(false);
-  const handleStateChange = React.useCallback(
-    (loading: boolean, error: boolean) => {
-      setFetchError(error);
-      onStateChange?.(loading, error);
-    },
-    [onStateChange],
-  );
-
-  const open = openProp ?? openState;
-  const toggle = React.useCallback(() => {
-    if (openProp === undefined) setOpenState((s) => !s);
-    onOpenChange?.(!open);
-  }, [open, openProp, onOpenChange]);
-
-  const needsFetch = !contributionsProp.length;
-  const fetched = useGitHubUser(
-    needsFetch ? username : undefined,
-    handleStateChange,
-  );
-  const placeholder = React.useMemo(
-    () => (username ? emptyDays(weeksFor(months)) : []),
-    [username, months],
-  );
-
-  const contributions = contributionsProp.length
-    ? contributionsProp
-    : (fetched?.contributions ?? placeholder);
-  const repos = reposProp.length ? reposProp : (fetched?.repos ?? []);
-  const activeHandle = fetched?.username ?? username ?? "user";
-
-  const scale = React.useMemo(() => toScale(accent), [accent]);
-  const transition = reduceMotion ? { duration: 0 } : SPRING;
-  const headerTransition = reduceMotion ? { duration: 0 } : HEADER_SPRING;
-  const rowTransition = reduceMotion ? { duration: 0 } : ROW_SPRING;
-
-  const listMotion = React.useMemo(() => {
-    const kick = reduceMotion ? {} : { x: ROW_OFFSET, y: ROW_OFFSET };
-    return {
-      initial: { opacity: 0, ...kick },
-      animate: { opacity: 1, x: 0, y: 0 },
-      exit: { opacity: 0, ...kick },
-    };
-  }, [reduceMotion]);
-
-  const total = React.useMemo(
-    () => contributions.reduce((sum, day) => sum + day.count, 0),
+}: {
+  username?: string;
+  className?: string;
+}) => {
+  const { contributions, repos, error } = useGitHubUser(username);
+  const days = React.useMemo(
+    () => (contributions?.length ? contributions : emptyDays()),
     [contributions],
   );
-
-  const parsedYear = Number(contributions.at(-1)?.date.slice(0, 4));
-  const displayYear = year ?? (Number.isFinite(parsedYear) ? parsedYear : null);
-  const heading = `${total} contributions${displayYear ? ` in ${displayYear}` : ""}`;
-
-  // Only compute a width when the caller hasn't supplied one explicitly
-  const finalStyle = React.useMemo(() => {
-    if (style?.width != null) return style;
-    const gap = gapFor(cellSize);
-    const columns = Math.min(
-      Math.ceil(contributions.length / 7),
-      weeksFor(months),
-    );
-    const calculatedWidth = Math.max(
-      MIN_CARD_WIDTH,
-      columns * (cellSize + gap) - gap + CARD_PADDING,
-    );
-    return { width: calculatedWidth, ...style };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cellSize, months, contributions.length, style?.width]);
+  const total = React.useMemo(
+    () => days.reduce((sum, day) => sum + day.count, 0),
+    [days],
+  );
+  const year = Number(days.at(-1)?.date.slice(0, 4)) || null;
+  const heading = `${total} contributions${year ? ` in ${year}` : ""}`;
 
   return (
-    <div
-      data-slot="github-activity"
-      className={cn(
-        "relative isolate max-w-full overflow-hidden rounded-(--r-card) p-4 text-foreground transition-all duration-300",
-        repos.length > 0 && "pb-[68px]",
-        className,
-      )}
-      style={finalStyle}
-      {...props}
-    >
-      {/* Glass lives on its own static layer, so the moving squares never force the blur to redraw */}
+    <section id="stats" className="w-full space-y-4">
+      <p className="section-title">GitHub Activity</p>
       <div
-        aria-hidden="true"
-        className="glass pointer-events-none absolute inset-0 -z-10"
-      />
-
-      {fetchError && !fetched ? (
-        <p className="px-1 py-2 text-[13px] text-muted-foreground">
-          Couldn't load GitHub activity.{" "}
-          <a
-            className="underline underline-offset-2 hover:text-foreground"
-            href={`https://github.com/${username}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View on GitHub
-          </a>
-        </p>
-      ) : (
-        <>
-          {/* Heading: total contribution count + year */}
-          <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
-            <CountUp value={total} reduceMotion={reduceMotion} /> contributions
-            {displayYear ? ` in ${displayYear}` : ""}
+        data-slot="github-activity"
+        className={cn(
+          "glass relative isolate max-w-full overflow-hidden rounded-(--r-card) p-4 text-foreground",
+          className,
+        )}
+      >
+        {error && !contributions ? (
+          <p className="px-1 py-2 text-[13px] text-muted-foreground">
+            Couldn't load GitHub activity.{" "}
+            <a
+              className="underline underline-offset-2 hover:text-foreground"
+              href={`https://github.com/${username}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on GitHub
+            </a>
           </p>
-
-          <ContributionGrid
-            gridKey={activeHandle}
-            contributions={contributions}
-            scale={scale}
-            cellSize={cellSize}
-            months={months}
-            showMonths={showMonths}
-            label={heading}
-            reduceMotion={reduceMotion}
-          />
-        </>
-      )}
-
-      {/* Floating repos panel — collapsed at bottom, expands to full overlay */}
-      {repos.length > 0 && (
-        <motion.div
-          layout
-          id={`${uid}-panel`}
-          data-slot="github-activity-panel"
-          data-state={open ? "open" : "closed"}
-          className={cn(
-            "absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/10 bg-black/20",
-            open && "top-0 bg-[#0a0a0a]/95",
-          )}
-          style={{ borderRadius: 0 }}
-          transition={transition}
-        >
-          <motion.div
-            layout="position"
-            transition={headerTransition}
-            className="flex items-center justify-between gap-2.5 py-2.5 px-3.5"
-          >
-            <span className="truncate text-sm text-foreground/80 font-medium">
-              {label}
-            </span>
-
-            <div className="flex items-center gap-2.5">
-              {/* Stacked avatar images — visible only when panel is collapsed */}
-              {!open && (
-                <div className="flex items-center">
-                  {repos.slice(0, STACK_LIMIT).map((repo, index) => (
-                    <Avatar
-                      key={index}
-                      repo={repo}
-                      layoutId={`${uid}-${index}`}
-                      transition={transition}
-                      className="-ml-2 first:ml-0"
-                    />
-                  ))}
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={toggle}
-                aria-expanded={open}
-                aria-controls={`${uid}-panel`}
-                aria-label={
-                  open ? "Hide top repositories" : "Show top repositories"
-                }
-                className="grid size-6 shrink-0 place-items-center rounded-full bg-muted hover:scale-105 active:scale-95 transition-transform"
-              >
-                <Chevron open={open} transition={transition} />
-              </button>
+        ) : (
+          <>
+            <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
+              {total} contributions{year ? ` in ${year}` : ""}
+            </p>
+            <div className="w-full overflow-hidden">
+              <ActivityGrid contributions={days} label={heading} />
             </div>
-          </motion.div>
-
-          {/* Expanded repo list — animated in/out */}
-          <AnimatePresence initial={false} mode="popLayout">
-            {open && (
-              <motion.ul
-                key="list"
-                layout="position"
-                {...listMotion}
-                transition={rowTransition}
-                className="px-0.5 pb-1"
-              >
-                {repos.slice(0, 4).map((repo, index) => (
-                  <li key={index}>
-                    <RepoRow
-                      repo={repo}
-                      layoutId={`${uid}-${index}`}
-                      transition={transition}
-                    />
-                  </li>
+            {repos && repos.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-foreground/10 pt-3">
+                {repos.slice(0, 6).map((repo) => (
+                  <a
+                    key={repo.name}
+                    href={repo.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {repo.avatarUrl && (
+                      <img
+                        src={repo.avatarUrl}
+                        alt=""
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        className="size-5 rounded-full object-cover"
+                      />
+                    )}
+                    <span>{repo.name}</span>
+                    <span className="tabular-nums">★ {repo.count}</span>
+                  </a>
                 ))}
-              </motion.ul>
+              </div>
             )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-    </div>
+          </>
+        )}
+      </div>
+    </section>
   );
 };
-
-// ─── Stats ──────────────────────────────────────────────────
-
-const Stats = () => (
-  <section id="stats" className="w-full space-y-4">
-    <p className="section-title">GitHub Activity</p>
-    <GitHubActivity
-      username="rajbanshianish677-bit"
-      cellSize={11}
-      months={12}
-      accent={[
-        "var(--github-level-1)",
-        "var(--github-level-2)",
-        "var(--github-level-3)",
-        "var(--github-level-4)",
-      ]}
-      className="w-full"
-      style={{ width: "100%" }}
-    />
-  </section>
-);
 
 export default Stats;

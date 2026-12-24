@@ -15,7 +15,7 @@
     "dev": "bun run --parallel dev:web dev:api",
     "dev:web": "bunx --bun vite",
     "dev:api": "bun server.ts",
-    "build": "bun check && bunx --bun vite build",
+    "build": "bun check && bunx --bun vite build && bunx --bun vite build --ssr src/entry-server.tsx --outDir dist-ssr && bun scripts/prerender.ts",
     "check": "bun check",
     "lint": "bun lint",
     "fmt": "bun fmt",

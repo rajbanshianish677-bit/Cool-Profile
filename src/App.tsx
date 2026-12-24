@@ -1,59 +1,140 @@
 import Hero from "./components/Hero";
 import { FadeIn } from "./components/helpers/FadeIn";
-import { Deferred } from "./components/helpers/Deferred";
-import { lazy, Suspense } from "react";
+import { PrerenderSlot } from "./components/helpers/PrerenderSlot";
+import {
+  lazy,
+  Suspense,
+  type ComponentType,
+  type LazyExoticComponent,
+} from "react";
 
-const ProjectSection = lazy(() => import("./components/ProjectSection"));
-const BookshelfSection = lazy(() => import("./components/BookshelfSection"));
-const SkillSection = lazy(() => import("./components/SkillSection"));
-const QuoteSection = lazy(() => import("./components/QuoteSection"));
-const Stats = lazy(() => import("./components/Stats"));
+const loadStats = () => import("./components/Stats");
+const loadProjects = () => import("./components/ProjectSection");
+const loadSkills = () => import("./components/SkillSection");
+const loadBookshelf = () => import("./components/BookshelfSection");
+const loadQuotes = () => import("./components/QuoteSection");
+
+type LazyComponent = LazyExoticComponent<ComponentType>;
+
+const serverOnly = import.meta.env.SSR;
+let ServerStats: LazyComponent;
+let ServerProjects: LazyComponent;
+let ServerSkills: LazyComponent;
+let ServerBookshelf: LazyComponent;
+let ServerQuotes: LazyComponent;
+if (serverOnly) {
+  ServerStats = lazy(loadStats);
+  ServerProjects = lazy(loadProjects);
+  ServerSkills = lazy(loadSkills);
+  ServerBookshelf = lazy(loadBookshelf);
+  ServerQuotes = lazy(loadQuotes);
+}
 
 const skeleton = (height: string) => (
   <div className={`${height} rounded-xl bg-muted/10`} />
 );
 
+const offscreen = "content-visibility-auto contain-intrinsic-480";
+
 const App = () => {
+  if (serverOnly) {
+    return (
+      <div className="min-h-screen text-foreground flex flex-col relative">
+        <div className="relative z-10 flex flex-col flex-1">
+          <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
+            <Hero />
+            <PrerenderSlot id="stats" className={offscreen} loader={loadStats}>
+              <Suspense fallback={skeleton("h-40")}>
+                <FadeIn>
+                  <ServerStats />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+            <PrerenderSlot
+              id="projects"
+              className={offscreen}
+              loader={loadProjects}
+            >
+              <Suspense fallback={skeleton("h-40")}>
+                <FadeIn yOffset={0} duration={0.3}>
+                  <ServerProjects />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+            <PrerenderSlot
+              id="skills"
+              className={offscreen}
+              loader={loadSkills}
+            >
+              <Suspense fallback={skeleton("h-40")}>
+                <FadeIn>
+                  <ServerSkills />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+            <PrerenderSlot
+              id="bookshelf"
+              className={offscreen}
+              loader={loadBookshelf}
+            >
+              <Suspense fallback={skeleton("h-64")}>
+                <FadeIn>
+                  <ServerBookshelf />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+            <PrerenderSlot
+              id="quotes"
+              className={offscreen}
+              loader={loadQuotes}
+            >
+              <Suspense fallback={skeleton("h-24")}>
+                <FadeIn>
+                  <ServerQuotes />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen text-foreground flex flex-col relative">
       <div className="relative z-10 flex flex-col flex-1">
         <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
           <Hero />
-          <Deferred placeholder={skeleton("h-40")}>
-            <Suspense fallback={skeleton("h-40")}>
-              <FadeIn>
-                <Stats />
-              </FadeIn>
-            </Suspense>
-          </Deferred>
-          <Deferred placeholder={skeleton("h-40")}>
-            <Suspense fallback={skeleton("h-40")}>
-              <FadeIn yOffset={0} duration={0.3}>
-                <ProjectSection />
-              </FadeIn>
-            </Suspense>
-          </Deferred>
-          <Deferred placeholder={skeleton("h-40")}>
-            <Suspense fallback={skeleton("h-40")}>
-              <FadeIn>
-                <SkillSection />
-              </FadeIn>
-            </Suspense>
-          </Deferred>
-          <Deferred placeholder={skeleton("h-64")}>
-            <Suspense fallback={skeleton("h-64")}>
-              <FadeIn>
-                <BookshelfSection />
-              </FadeIn>
-            </Suspense>
-          </Deferred>
-          <Deferred placeholder={skeleton("h-24")}>
-            <Suspense fallback={skeleton("h-24")}>
-              <FadeIn>
-                <QuoteSection />
-              </FadeIn>
-            </Suspense>
-          </Deferred>
+          <PrerenderSlot
+            id="stats"
+            className={offscreen}
+            loader={loadStats}
+            placeholder={skeleton("h-40")}
+          />
+          <PrerenderSlot
+            id="projects"
+            className={offscreen}
+            loader={loadProjects}
+            placeholder={skeleton("h-40")}
+          />
+          <PrerenderSlot
+            id="skills"
+            className={offscreen}
+            loader={loadSkills}
+            placeholder={skeleton("h-40")}
+          />
+          <PrerenderSlot
+            id="bookshelf"
+            className={offscreen}
+            loader={loadBookshelf}
+            placeholder={skeleton("h-64")}
+          />
+          <PrerenderSlot
+            id="quotes"
+            className={offscreen}
+            loader={loadQuotes}
+            placeholder={skeleton("h-24")}
+          />
         </main>
       </div>
     </div>

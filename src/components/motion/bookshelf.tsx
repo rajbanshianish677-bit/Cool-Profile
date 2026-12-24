@@ -16,7 +16,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type WheelEvent as ReactWheelEvent,
@@ -220,7 +219,7 @@ export function Bookshelf({
   // pans the row so it stays in view.
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameWidth, setFrameWidth] = useState(0);
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
     setFrameWidth(el.clientWidth);

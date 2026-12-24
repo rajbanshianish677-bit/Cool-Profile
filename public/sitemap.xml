@@ -15,4 +15,44 @@
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/smart-cctv-face-recognition-security-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/digital-library-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/file-manager</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/password-vault-strength-checker</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/caesar-cipher</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/bank-system-advanced-oop-banking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/tic-tac-toe-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://anishrajbanshi.com.np/projects/flowers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
 </urlset>

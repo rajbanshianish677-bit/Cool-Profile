@@ -2,15 +2,14 @@ import { blogs } from "@/data/blog";
 import { ChevronLeft, Clock, Tag } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 import Markdown from "react-markdown";
+import { slugify } from "@/lib/slug";
 import remarkGfm from "remark-gfm";
 import { FadeIn } from "@/components/helpers/FadeIn";
 
 const BlogDetail = () => {
   const navigate = useNavigate();
   const { slug } = useParams();
-  const blog = blogs.find(
-    (b) => b.title.toLowerCase().replace(/\s+/g, "-") === slug,
-  );
+  const blog = blogs.find((b) => slugify(b.title) === slug);
 
   if (!blog) {
     return (

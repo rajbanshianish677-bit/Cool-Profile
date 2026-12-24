@@ -11,7 +11,7 @@ const Hero = () => {
       className="flex flex-col justify-center pt-[144px] pb-2 sm:pt-[160px]"
       id="home"
     >
-      <div className="hero-enter space-y-6 sm:space-y-8">
+      <div className="space-y-6 sm:space-y-8">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
@@ -48,7 +48,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="hero-enter hero-enter-delay space-y-5">
+        <div className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
             Cybersecurity &amp; Networking Student -{" "}
             <span className="font-light text-muted-foreground">

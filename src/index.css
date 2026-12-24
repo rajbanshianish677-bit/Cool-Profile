@@ -298,6 +298,14 @@
   }
 }
 
+@utility content-visibility-auto {
+  content-visibility: auto;
+}
+
+@utility contain-intrinsic-480 {
+  contain-intrinsic-size: auto 480px;
+}
+
 @keyframes hero-enter {
   from {
     opacity: 0;

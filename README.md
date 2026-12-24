@@ -42,6 +42,10 @@ The browser requests `/api/github?username=<name>`. The function in `api/github.
 
 The token stays on the server. Successful responses are cached for one hour on Vercel to reduce upstream requests.
 
+## Prerendering
+
+Every route is prerendered to static HTML at build time (`scripts/prerender.ts`), then hydrated on the client. Below-the-fold home sections keep their prerendered HTML and hydrate lazily when they scroll into view. Hovering a link prefetches the route chunk, and Chromium prerenders internal links via Speculation Rules.
+
 ## Local Development
 
 ### Prerequisites

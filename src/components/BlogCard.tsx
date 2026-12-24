@@ -1,6 +1,8 @@
 import type { Blog } from "@/data/blog";
 import { ArrowUpRight, Clock, Pin } from "lucide-react";
 import { useNavigate } from "react-router";
+import { slugify } from "@/lib/slug";
+import { prefetchRoute } from "@/lib/prefetch";
 
 const BlogCard = ({
   title,
@@ -11,13 +13,15 @@ const BlogCard = ({
   pinned,
 }: Blog) => {
   const navigate = useNavigate();
-  const slug = `/blogs/${title.toLowerCase().replace(/\s+/g, "-")}`;
+  const slug = `/blogs/${slugify(title)}`;
 
   return (
     <div
       role="link"
       tabIndex={0}
       onClick={() => navigate(slug)}
+      onPointerEnter={() => prefetchRoute(slug)}
+      onFocus={() => prefetchRoute(slug)}
       onKeyDown={(e) => e.key === "Enter" && navigate(slug)}
       className="glass group flex w-full cursor-pointer flex-col gap-3 overflow-hidden p-5 transition-[translate,border-color,background] duration-250 hover:-translate-y-1 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
     >
