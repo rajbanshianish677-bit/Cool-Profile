@@ -1,7 +1,7 @@
 import BlogCard from "@/components/BlogCard";
 import { blogs } from "@/data/blog";
 import { ChevronLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { FadeIn } from "@/components/helpers/FadeIn";
 
 const Blog = () => {

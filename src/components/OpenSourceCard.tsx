@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import type { OpenSourceProject } from "@/data/opensource";
 import { GitPullRequest, CircleDot, ArrowUpRight } from "lucide-react";
 

@@ -1,6 +1,6 @@
 import { openSourceProjects } from "@/data/opensource";
 
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { ChevronLeft, CircleDot, GitPullRequest } from "lucide-react";

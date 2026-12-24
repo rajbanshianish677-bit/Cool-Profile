@@ -3,7 +3,7 @@
 ignorePatterns = ["src/data/blogs/*.md"]
 
 [lint]
-# typeAware = true   # also run the rules that need types
+typeAware = true
 
 [lint.rules]
 # "no-console" = "warn"

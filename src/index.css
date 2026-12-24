@@ -270,26 +270,6 @@
     @apply bg-background text-foreground text-[15px] antialiased;
     letter-spacing: var(--tracking-normal);
   }
-
-  .react-activity-calendar__tooltip {
-    z-index: 80;
-  }
-
-  .react-activity-calendar__count {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--muted-foreground);
-    line-height: 1.35;
-  }
-
-  .react-activity-calendar__scroll-container {
-    scrollbar-width: none;
-  }
-
-  .react-activity-calendar__scroll-container::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
 }
 
 @keyframes dot-flicker {

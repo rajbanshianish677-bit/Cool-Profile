@@ -2,7 +2,7 @@ import { openSourceProjects } from "@/data/opensource";
 import OpenSourceCard from "@/components/OpenSourceCard";
 import { FadeIn } from "@/components/helpers/FadeIn";
 import { ChevronLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   OpenSourceComingSoonCard,

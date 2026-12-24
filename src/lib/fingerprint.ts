@@ -21,8 +21,8 @@ function getCanvasHash(): string {
 }
 
 export function generateFingerprint(): string {
-  const deviceMemory =
-    "deviceMemory" in navigator ? navigator.deviceMemory : "";
+  const deviceMemory = (navigator as Navigator & { deviceMemory?: number })
+    .deviceMemory;
 
   const components = [
     navigator.userAgent,

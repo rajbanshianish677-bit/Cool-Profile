@@ -3,7 +3,7 @@ import ComingSoonCard, {
   ComingSoonCardWide,
 } from "@/components/ComingSoonCard";
 import { projects } from "@/data/projects";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { FadeIn } from "@/components/helpers/FadeIn";
 

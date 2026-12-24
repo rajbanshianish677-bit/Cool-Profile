@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
+import { NavigationType, useLocation, useNavigationType } from "react-router";
 import { navState } from "@/lib/navState";
 
 // How far each page was scrolled (remembered per history entry)
@@ -39,7 +39,7 @@ export default function ScrollToTop() {
     keyRef.current = location.key;
 
     // Opening a new page: jump to the top instantly
-    if (navType !== "POP") {
+    if (navType !== NavigationType.Pop) {
       navState.hasNavigated = true;
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return undefined;

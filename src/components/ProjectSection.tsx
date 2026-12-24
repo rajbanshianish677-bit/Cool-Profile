@@ -1,6 +1,6 @@
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 import { FadeIn } from "./helpers/FadeIn";
 

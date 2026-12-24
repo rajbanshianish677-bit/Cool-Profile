@@ -1,10 +1,9 @@
 import { StrictMode, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import "react-activity-calendar/tooltips.css";
 import App from "./App.tsx";
 import { ThemeProvider } from "./providers/theme-provider.tsx";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
@@ -80,7 +79,7 @@ const preloadPages = () => {
     loadOpenSource,
     loadOpenSourceDetail,
   ].forEach((load) => {
-    load();
+    void load();
   });
 };
 if ("requestIdleCallback" in window) {

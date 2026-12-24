@@ -2,7 +2,7 @@ import { FadeIn } from "@/components/helpers/FadeIn";
 import { socials } from "@/data/socials";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const Contact = () => {
   const { resolvedTheme } = useTheme();

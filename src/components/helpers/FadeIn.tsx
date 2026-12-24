@@ -1,5 +1,5 @@
-import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
-import { useNavigationType } from "react-router-dom";
+import { motion, type HTMLMotionProps, type Variants } from "motion/react";
+import { NavigationType, useNavigationType } from "react-router";
 import { navState } from "@/lib/navState";
 
 interface FadeInProps extends HTMLMotionProps<"div"> {
@@ -19,7 +19,7 @@ export function FadeIn({
   const navType = useNavigationType();
   // Coming back with the back/forward button: show the content at once, no entrance animation.
   // (The very first page load is also "POP", so we only skip after the first in-app navigation.)
-  const skip = navType === "POP" && navState.hasNavigated;
+  const skip = navType === NavigationType.Pop && navState.hasNavigated;
 
   const customVariants: Variants = {
     hidden: {

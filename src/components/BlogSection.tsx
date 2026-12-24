@@ -1,6 +1,6 @@
 import { blogs } from "@/data/blog";
 import BlogCard from "./BlogCard";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 import { FadeIn } from "./helpers/FadeIn";
 

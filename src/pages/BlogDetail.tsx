@@ -1,6 +1,6 @@
 import { blogs } from "@/data/blog";
 import { ChevronLeft, Clock, Tag } from "lucide-react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { FadeIn } from "@/components/helpers/FadeIn";

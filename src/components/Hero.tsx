@@ -3,8 +3,8 @@ import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { Link } from "react-router";
 
 import { containerVariants, itemVariants } from "@/lib/motionVariants";
 

@@ -1,6 +1,6 @@
 import type { Blog } from "@/data/blog";
 import { ArrowUpRight, Clock, Pin } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const BlogCard = ({
   title,

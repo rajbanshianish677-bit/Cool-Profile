@@ -26,6 +26,17 @@ export type RepoContribution = {
   href?: string;
 };
 
+type GithubApiResponse = {
+  contributions: Contribution[];
+  repos: Array<{
+    name: string;
+    count: number;
+    href: string;
+    avatarUrl?: string;
+  }>;
+  error?: string;
+};
+
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const DEFAULT_ACCENT = "var(--github-level-4)";
@@ -121,7 +132,7 @@ function emptyDays(weeks: number): Contribution[] {
     return {
       date: date.toISOString().slice(0, 10),
       count: 0,
-      level: 0 as ContributionLevel,
+      level: 0,
     };
   });
 }
@@ -168,7 +179,9 @@ function useGitHubUser(
 
     fetch(`/api/github?username=${encodeURIComponent(login)}`)
       .then(async (res) => {
-        const json = await res.json().catch(() => null);
+        const json = (await res
+          .json()
+          .catch(() => null)) as GithubApiResponse | null;
         if (!res.ok || !json) {
           throw new Error(json?.error || `HTTP error ${res.status}`);
         }
@@ -184,8 +197,7 @@ function useGitHubUser(
           onStateChange?.(false, true);
         } else {
           const reposMapped = (Array.isArray(json.repos) ? json.repos : []).map(
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (r: any) => ({
+            (r) => ({
               name: r.name,
               count: r.count,
               href: r.href,
@@ -209,8 +221,11 @@ function useGitHubUser(
           onStateChange?.(false, false);
         }
       })
-      .catch((err) => {
-        console.warn(`Could not load @${login}:`, err.message);
+      .catch((err: unknown) => {
+        console.warn(
+          `Could not load @${login}:`,
+          err instanceof Error ? err.message : err,
+        );
         if (active) onStateChange?.(false, true);
       });
 
@@ -618,16 +633,14 @@ const GitHubActivity = ({
   const headerTransition = reduceMotion ? { duration: 0 } : HEADER_SPRING;
   const rowTransition = reduceMotion ? { duration: 0 } : ROW_SPRING;
 
-  const kick = reduceMotion ? {} : { x: ROW_OFFSET, y: ROW_OFFSET };
-  const listMotion = React.useMemo(
-    () => ({
+  const listMotion = React.useMemo(() => {
+    const kick = reduceMotion ? {} : { x: ROW_OFFSET, y: ROW_OFFSET };
+    return {
       initial: { opacity: 0, ...kick },
       animate: { opacity: 1, x: 0, y: 0 },
       exit: { opacity: 0, ...kick },
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }),
-    [reduceMotion],
-  );
+    };
+  }, [reduceMotion]);
 
   const total = React.useMemo(
     () => contributions.reduce((sum, day) => sum + day.count, 0),

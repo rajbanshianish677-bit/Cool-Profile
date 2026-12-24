@@ -8,11 +8,11 @@ export interface Blog {
   pinned?: boolean;
 }
 
-const blogFiles = import.meta.glob("./blogs/*.md", {
+const blogFiles = import.meta.glob<string>("./blogs/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 export const blogs: Blog[] = Object.values(blogFiles)
   .map((file) => {
@@ -29,34 +29,38 @@ export const blogs: Blog[] = Object.values(blogFiles)
 
     const frontmatterStr = match[1];
     const content = match[2];
-    const data: Record<string, any> = {};
+    const data: Record<string, string | string[] | boolean> = {};
 
     frontmatterStr.split("\n").forEach((line) => {
       const splitIndex = line.indexOf(":");
       if (splitIndex === -1) return;
       const key = line.slice(0, splitIndex).trim();
-      let value: any = line.slice(splitIndex + 1).trim();
+      const raw = line.slice(splitIndex + 1).trim();
 
-      if (value.startsWith("[") && value.endsWith("]")) {
-        value = value
+      if (raw.startsWith("[") && raw.endsWith("]")) {
+        data[key] = raw
           .slice(1, -1)
           .split(",")
-          .map((v: string) => v.trim().replace(/^"|"$/g, ""));
-      } else if (value === "true" || value === "false") {
-        value = value === "true";
+          .map((v) => v.trim().replace(/^"|"$/g, ""));
+      } else if (raw === "true" || raw === "false") {
+        data[key] = raw === "true";
       } else {
-        value = value.replace(/^"|"$/g, "");
+        data[key] = raw.replace(/^"|"$/g, "");
       }
-      data[key] = value;
     });
 
+    const str = (
+      value: string | string[] | boolean | undefined,
+      fallback: string,
+    ) => (typeof value === "string" ? value : fallback);
+
     return {
-      title: data.title || "Untitled",
-      description: data.description || "",
-      tags: data.tags || [],
-      date: data.date || "1970-01-01",
-      readTime: data.readTime || "1 min read",
-      pinned: data.pinned || false,
+      title: str(data.title, "Untitled"),
+      description: str(data.description, ""),
+      tags: Array.isArray(data.tags) ? data.tags : [],
+      date: str(data.date, "1970-01-01"),
+      readTime: str(data.readTime, "1 min read"),
+      pinned: data.pinned === true,
       content: content,
     };
   })

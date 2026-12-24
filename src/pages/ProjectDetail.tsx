@@ -3,7 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
 import TechIcon from "@/components/helpers/TechIcon";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { FadeIn } from "@/components/helpers/FadeIn";
 
 const h2 = "mb-4 text-[19px] font-normal tracking-tight";

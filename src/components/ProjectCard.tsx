@@ -2,7 +2,7 @@ import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
 import TechIcon from "./helpers/TechIcon";
 import type { Project } from "@/data/projects";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Pin } from "lucide-react";
 
 const ProjectCard = ({
