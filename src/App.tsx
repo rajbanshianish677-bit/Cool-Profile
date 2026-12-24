@@ -9,6 +9,7 @@ import {
 } from "react";
 
 const loadStats = () => import("./components/Stats");
+const loadEducation = () => import("./components/EducationSection");
 const loadProjects = () => import("./components/ProjectSection");
 const loadSkills = () => import("./components/SkillSection");
 const loadBookshelf = () => import("./components/BookshelfSection");
@@ -19,6 +20,7 @@ type LazyComponent = LazyExoticComponent<ComponentType>;
 
 const serverOnly = import.meta.env.SSR;
 let ServerStats: LazyComponent;
+let ServerEducation: LazyComponent;
 let ServerProjects: LazyComponent;
 let ServerSkills: LazyComponent;
 let ServerBookshelf: LazyComponent;
@@ -26,6 +28,7 @@ let ServerQuotes: LazyComponent;
 let ServerContact: LazyComponent;
 if (serverOnly) {
   ServerStats = lazy(loadStats);
+  ServerEducation = lazy(loadEducation);
   ServerProjects = lazy(loadProjects);
   ServerSkills = lazy(loadSkills);
   ServerBookshelf = lazy(loadBookshelf);
@@ -72,6 +75,17 @@ const App = () => {
               <Suspense fallback={skeleton("h-40")}>
                 <FadeIn>
                   <ServerStats />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
+            <PrerenderSlot
+              id="education"
+              className={offscreen}
+              loader={loadEducation}
+            >
+              <Suspense fallback={skeleton("h-24")}>
+                <FadeIn>
+                  <ServerEducation />
                 </FadeIn>
               </Suspense>
             </PrerenderSlot>
@@ -136,6 +150,12 @@ const App = () => {
             className={offscreen}
             loader={loadStats}
             placeholder={skeleton("h-40")}
+          />
+          <PrerenderSlot
+            id="education"
+            className={offscreen}
+            loader={loadEducation}
+            placeholder={skeleton("h-24")}
           />
           <PrerenderSlot
             id="bookshelf"

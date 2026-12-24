@@ -50,10 +50,7 @@ const Hero = () => {
 
         <div className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
-            Cybersecurity &amp; Networking Student -{" "}
-            <span className="font-light text-muted-foreground">
-              BCS CSNT (Hons), Lincoln International College, Nepal.
-            </span>
+            Cybersecurity &amp; Networking Student
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             "Curiosity drives learning." I build networks, Linux labs, and

@@ -53,7 +53,14 @@ const books: BookshelfBook[] = [
 
 const BookshelfSection = () => (
   <section id="bookshelf" className="w-full space-y-2">
-    <p className="section-title">Bookshelf</p>
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <p className="text-sm font-light text-muted-foreground sm:text-[15px]">
+        Aside from coursework, here's what I've been reading.
+      </p>
+      <p className="text-xs text-muted-foreground/75">
+        Click a book to view details.
+      </p>
+    </div>
     <Bookshelf books={books} height={260} />
   </section>
 );
