@@ -281,8 +281,23 @@
   }
 }
 
-/* Smooth theme change: enabled only for the ~400ms around a theme switch,
-   so it costs nothing during load or scroll. */
+/* Smooth theme change via View Transitions API so gradients, canvas, glass,
+   and text cross-fade as a single frame with zero flash. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* Fallback for browsers without View Transitions API */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     .theme-transition,

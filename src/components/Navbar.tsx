@@ -1,4 +1,5 @@
 import { Menu, Moon, Sun, TvMinimal, X } from "lucide-react";
+import { flushSync } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
@@ -74,8 +75,20 @@ const Navbar = () => {
   const suppressHideUntil = useRef(0);
 
   const changeTheme = (value: string) => {
+    if (value === currentTheme) return;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!reducedMotion && typeof document.startViewTransition === "function") {
+      document.startViewTransition(() => {
+        flushSync(() => {
+          setTheme(value);
+        });
+      });
+      return;
+    }
     const root = document.documentElement;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!reducedMotion) {
       root.classList.add("theme-transition");
       window.clearTimeout(themeTimer.current);
       themeTimer.current = window.setTimeout(

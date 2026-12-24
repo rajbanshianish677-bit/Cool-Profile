@@ -30,7 +30,12 @@ const AppShell = () => {
   }, []);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+    >
       <div className="flex flex-col min-h-screen text-foreground">
         {showBg && (
           <Suspense fallback={null}>
