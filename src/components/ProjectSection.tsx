@@ -16,7 +16,7 @@ const ProjectSection = () => {
 
   return (
     <section id="projects" className="w-full space-y-6">
-      <p className="section-title">Projects</p>
+      <h2 className="section-title">Projects</h2>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7">
         {displayProjects.map((project, index) => (
@@ -38,7 +38,12 @@ const ProjectSection = () => {
       <div className="flex justify-center pt-4">
         <Link to="/projects" className="btn-glass">
           View all Projects ({projects.length})
-          <ChevronRight className="nudge-right" size={14} strokeWidth={2.25} />
+          <ChevronRight
+            className="nudge-right"
+            size={14}
+            strokeWidth={2.25}
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </section>
