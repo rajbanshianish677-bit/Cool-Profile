@@ -13,6 +13,7 @@ const loadProjects = () => import("./components/ProjectSection");
 const loadSkills = () => import("./components/SkillSection");
 const loadBookshelf = () => import("./components/BookshelfSection");
 const loadQuotes = () => import("./components/QuoteSection");
+const loadContact = () => import("./components/ContactSection");
 
 type LazyComponent = LazyExoticComponent<ComponentType>;
 
@@ -22,12 +23,14 @@ let ServerProjects: LazyComponent;
 let ServerSkills: LazyComponent;
 let ServerBookshelf: LazyComponent;
 let ServerQuotes: LazyComponent;
+let ServerContact: LazyComponent;
 if (serverOnly) {
   ServerStats = lazy(loadStats);
   ServerProjects = lazy(loadProjects);
   ServerSkills = lazy(loadSkills);
   ServerBookshelf = lazy(loadBookshelf);
   ServerQuotes = lazy(loadQuotes);
+  ServerContact = lazy(loadContact);
 }
 
 const skeleton = (height: string) => (
@@ -94,6 +97,17 @@ const App = () => {
                 </FadeIn>
               </Suspense>
             </PrerenderSlot>
+            <PrerenderSlot
+              id="contact"
+              className={offscreen}
+              loader={loadContact}
+            >
+              <Suspense fallback={skeleton("h-40")}>
+                <FadeIn>
+                  <ServerContact />
+                </FadeIn>
+              </Suspense>
+            </PrerenderSlot>
           </main>
         </div>
       </div>
@@ -134,6 +148,12 @@ const App = () => {
             className={offscreen}
             loader={loadQuotes}
             placeholder={skeleton("h-24")}
+          />
+          <PrerenderSlot
+            id="contact"
+            className={offscreen}
+            loader={loadContact}
+            placeholder={skeleton("h-40")}
           />
         </main>
       </div>

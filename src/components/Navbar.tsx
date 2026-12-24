@@ -8,14 +8,17 @@ const navItems = [
   { href: "/#home", label: "Home" },
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const isActiveLink = (href: string, pathname: string, hash: string) => {
   if (!href.startsWith("/#")) return pathname.startsWith(href);
   const section = href.slice(2);
   if (pathname !== "/") {
-    return section === "projects" && pathname.startsWith("/projects");
+    return (
+      (section === "projects" && pathname.startsWith("/projects")) ||
+      (section === "contact" && pathname.startsWith("/contact"))
+    );
   }
   if (section === "home") return hash === "" || hash === "#home";
   return hash === `#${section}`;
