@@ -71,21 +71,6 @@ const ExternalLinkGuard = () => {
     setPending(null);
   };
 
-  const handleProceed = () => {
-    if (!pending) return;
-    const { href, target, isMailto } = pending;
-    setPending(null);
-    if (isMailto) {
-      window.location.href = href;
-      return;
-    }
-    if (target === "_blank") {
-      window.open(href, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.assign(href);
-    }
-  };
-
   return (
     <dialog
       ref={dialogRef}
@@ -99,6 +84,7 @@ const ExternalLinkGuard = () => {
         }
       }}
       aria-labelledby="external-link-title"
+      aria-describedby="external-link-desc"
       className="fixed inset-0 m-auto w-[min(92vw,420px)] max-w-none rounded-2xl border border-foreground/15 bg-background/95 p-0 text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs"
     >
       {pending ? (
@@ -114,7 +100,10 @@ const ExternalLinkGuard = () => {
               >
                 {pending.isMailto ? "Open email app?" : "Leaving this site?"}
               </h2>
-              <p className="text-sm text-muted-foreground">
+              <p
+                id="external-link-desc"
+                className="text-sm text-muted-foreground"
+              >
                 This link will take you to{" "}
                 <span className="font-medium text-foreground">
                   {pending.displayHost}
@@ -134,17 +123,27 @@ const ExternalLinkGuard = () => {
             <button
               type="button"
               onClick={handleCancel}
-              className="btn-glass cursor-pointer !px-4 !py-2 text-sm"
+              className="btn-glass min-h-11 cursor-pointer px-4 py-2 text-sm sm:min-h-0"
             >
               Cancel
             </button>
-            <button
-              type="button"
-              onClick={handleProceed}
-              className="btn-primary cursor-pointer !px-4 !py-2 text-sm"
+            <a
+              href={pending.href}
+              target={
+                !pending.isMailto && pending.target === "_blank"
+                  ? "_blank"
+                  : undefined
+              }
+              rel={
+                !pending.isMailto && pending.target === "_blank"
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              onClick={() => setPending(null)}
+              className="btn-primary min-h-11 cursor-pointer px-4 py-2 text-sm sm:min-h-0"
             >
               Proceed
-            </button>
+            </a>
           </div>
         </div>
       ) : null}

@@ -44,7 +44,7 @@ const ThemeSwitch = ({
     type="button"
     onClick={onToggle}
     aria-label="Toggle theme"
-    className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-foreground/20 hover:bg-foreground/[0.1] active:scale-90"
+    className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-foreground/20 hover:bg-foreground/[0.1] active:scale-90 sm:h-9 sm:w-9"
   >
     <span
       key={animKey}
@@ -101,6 +101,19 @@ const Navbar = () => {
 
   useEffect(() => () => window.clearTimeout(themeTimer.current), []);
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   // Scroll spy: track which home-page section is currently in view.
   useEffect(() => {
     if (location.pathname !== "/") {
@@ -148,14 +161,14 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-foreground/10 bg-background/75 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-foreground/10 bg-background/75 pt-[env(safe-area-inset-top)] backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[820px] items-center justify-between gap-4 px-5">
           {/* Logo */}
           <Link
             to="/"
             onClick={() => setIsOpen(false)}
             className="shrink-0 whitespace-nowrap text-lg font-normal text-foreground transition-opacity hover:opacity-80 sm:text-xl"
-            style={{ fontFamily: "Amsterdam Handwriting" }}
+            style={{ fontFamily: '"Amsterdam Handwriting", cursive' }}
           >
             Anish Rajbanshi
           </Link>
@@ -174,6 +187,7 @@ const Navbar = () => {
                   <Link
                     key={label}
                     to={href}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => {
                       if (href.startsWith("/#")) {
                         setActiveSection(href.slice(2));
@@ -206,18 +220,21 @@ const Navbar = () => {
             <ThemeSwitch animKey={iconAnimKey} onToggle={toggleTheme} />
             <button
               type="button"
-              className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.1] hover:text-foreground"
+              className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.1] hover:text-foreground sm:h-9 sm:w-9"
               onClick={() => setIsOpen((open) => !open)}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
+              aria-controls="mobile-nav"
             >
               <Menu
+                aria-hidden="true"
                 className={`absolute transition-opacity duration-200 ${
                   isOpen ? "opacity-0" : "opacity-100"
                 }`}
                 size={18}
               />
               <X
+                aria-hidden="true"
                 className={`absolute transition-opacity duration-200 ${
                   isOpen ? "opacity-100" : "opacity-0"
                 }`}
@@ -230,11 +247,14 @@ const Navbar = () => {
 
       {/* Mobile Dropdown Menu */}
       <nav
+        id="mobile-nav"
         aria-label="Mobile"
-        className={`fixed inset-x-0 top-16 z-40 border-b border-foreground/10 bg-background/95 backdrop-blur-md transition-all duration-200 motion-reduce:transition-none md:hidden ${
+        aria-hidden={!isOpen}
+        inert={!isOpen ? true : undefined}
+        className={`fixed inset-x-0 top-16 z-40 border-b border-foreground/10 bg-background/95 backdrop-blur-md transition-[transform,opacity,visibility] duration-200 motion-reduce:transition-none md:hidden ${
           isOpen
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
+            ? "visible pointer-events-auto translate-y-0 opacity-100"
+            : "invisible pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[820px] flex-col gap-1 px-5 py-3">
@@ -249,6 +269,7 @@ const Navbar = () => {
               <Link
                 key={label}
                 to={href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => {
                   if (href.startsWith("/#")) {
                     setActiveSection(href.slice(2));
@@ -257,7 +278,7 @@ const Navbar = () => {
                 }}
                 onMouseEnter={() => prefetchRoute(href)}
                 onFocus={() => prefetchRoute(href)}
-                className={`rounded-md px-3 py-2.5 text-sm transition-colors duration-180 ${
+                className={`rounded-md px-3 py-3 text-sm transition-colors duration-180 sm:py-2.5 ${
                   isActive
                     ? "bg-foreground/[0.08] font-medium text-foreground"
                     : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"

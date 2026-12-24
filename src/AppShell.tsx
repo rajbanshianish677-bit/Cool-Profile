@@ -37,6 +37,9 @@ const RouteTitle = () => {
         : "404 Not Found | Anish Rajbanshi";
       return;
     }
+    if (pathname.startsWith("/blogs/") || pathname.startsWith("/opensource/")) {
+      return;
+    }
     document.title = "404 Not Found | Anish Rajbanshi";
   }, [pathname]);
   return null;
@@ -54,6 +57,7 @@ const OpenSource = lazy(() => import("./pages/OpenSource.tsx"));
 const OpenSourceDetail = lazy(() => import("./pages/OpenSourceDetail.tsx"));
 
 const AppShell = () => {
+  const { pathname } = useLocation();
   // Decorative canvas rain mounts after the first idle period, off the critical path.
   const [showBg, setShowBg] = useState(false);
   useEffect(() => {
@@ -75,6 +79,12 @@ const AppShell = () => {
       disableTransitionOnChange
     >
       <div className="flex flex-col min-h-screen text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
         {showBg && (
           <Suspense fallback={null}>
             <SiteBackground />
@@ -85,7 +95,7 @@ const AppShell = () => {
         <RouteTitle />
         <ExternalLinkGuard />
         <div className="flex-1">
-          <ErrorBoundary>
+          <ErrorBoundary key={pathname}>
             <Suspense fallback={null}>
               <Routes>
                 <Route path="/" element={<App />} />
