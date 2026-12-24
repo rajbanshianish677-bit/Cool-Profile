@@ -274,6 +274,22 @@
   }
 }
 
+/* Smooth theme changes: colors, borders and shadows ease between light/dark.
+   Kept in the base layer so component transitions still take priority. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition-property:
+        color, background-color, border-color, outline-color, fill, stroke,
+        box-shadow, text-decoration-color;
+      transition-duration: 350ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}
+
 @keyframes dot-flicker {
   0%,
   100% {

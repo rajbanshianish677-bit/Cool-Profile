@@ -30,12 +30,7 @@ const OpenSourceDetail = lazy(loadOpenSourceDetail);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange
-    >
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <TooltipProvider delayDuration={200}>
         <BrowserRouter>
           <ScrollToTop />
