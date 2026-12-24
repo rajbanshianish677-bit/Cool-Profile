@@ -17,12 +17,27 @@ const entry = (await import(entryPath)) as {
 const { prerenderRoutes, routeMeta, siteUrl, render } = entry;
 
 const dist = path.resolve(import.meta.dirname, "../dist");
-const template = readFileSync(path.join(dist, "index.html"), "utf8");
+const rawTemplate = readFileSync(path.join(dist, "index.html"), "utf8");
 const marker = '<div id="root"></div>';
 
-if (!template.includes(marker)) {
+if (!rawTemplate.includes(marker)) {
   throw new Error("index.html is missing the root mount point");
 }
+
+// Inline the main stylesheet into prerendered HTML to remove the
+// render-blocking CSS round-trip on first paint (especially on 3G/Slow 4G).
+const template = rawTemplate.replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+  (tag, href: string) => {
+    const cssPath = path.join(dist, href.replace(/^\//, ""));
+    try {
+      const css = readFileSync(cssPath, "utf8");
+      return `<style>${css}</style>`;
+    } catch {
+      return tag;
+    }
+  },
+);
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

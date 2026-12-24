@@ -6,8 +6,9 @@ import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import ExternalLinkGuard from "./components/ExternalLinkGuard.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
-import StatusPage from "./pages/StatusPage.tsx";
 import App from "./App.tsx";
+
+const StatusPage = lazy(() => import("./pages/StatusPage.tsx"));
 
 const SiteBackground = lazy(() => import("./components/SiteBackground.tsx"));
 const Blog = lazy(() => import("./pages/Blog.tsx"));

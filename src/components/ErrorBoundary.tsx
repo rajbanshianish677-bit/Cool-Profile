@@ -1,5 +1,12 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
-import StatusPage from "@/pages/StatusPage";
+import {
+  Component,
+  lazy,
+  Suspense,
+  type ErrorInfo,
+  type ReactNode,
+} from "react";
+
+const StatusPage = lazy(() => import("@/pages/StatusPage"));
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -27,7 +34,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
   render() {
     if (this.state.hasError) {
-      return <StatusPage status={500} onRetry={this.handleReset} />;
+      return (
+        <Suspense fallback={null}>
+          <StatusPage status={500} onRetry={this.handleReset} />
+        </Suspense>
+      );
     }
     return this.props.children;
   }
