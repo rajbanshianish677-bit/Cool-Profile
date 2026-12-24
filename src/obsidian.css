@@ -2,8 +2,6 @@
 
 /* Light-mode fallbacks (dark is the real theme) */
 :root {
-  --obs-dim: 0.6;
-  --obs-dim-portrait: 0.4;
   --r-badge: 10px;
   --r-btn: 999px;
   --r-thumb: 14px;
@@ -42,8 +40,6 @@
   --btn-primary-bg: #111827;
   --btn-primary-fg: #ffffff;
   --btn-primary-hover: #1f2937;
-  --ring-inner: rgba(0, 0, 0, 0.25);
-  --avatar-bg: #ffffff;
   /* GitHub contribution frost — light mode */
   --github-cell-empty: rgba(0, 0, 0, 0.07);
   --github-level-1: #667085;
@@ -98,8 +94,6 @@
   --btn-primary-bg: #eeeeee;
   --btn-primary-fg: #080808;
   --btn-primary-hover: #d9d9d9;
-  --ring-inner: rgba(198, 198, 198, 0.55);
-  --avatar-bg: #0b0b0b;
 
   /* GitHub contribution frost — dark mode */
   --github-cell-empty: rgba(255, 255, 255, 0.07);
@@ -152,10 +146,6 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-  }
-
-  .glass-strong {
-    background: var(--glass-bg-strong);
   }
 
   /* ---- Project card: only the hover lift is special ---- */
@@ -303,18 +293,6 @@
     background: var(--btn-primary-hover);
   }
 
-  .avatar-ring {
-    padding: 6px;
-    border-radius: 50%;
-    background: var(--avatar-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-  }
-  .avatar-ring img {
-    border-radius: 50%;
-    border: 1px solid var(--ring-inner);
-  }
-
   .section-title {
     font-size: 23px;
     font-weight: 400;
@@ -324,73 +302,6 @@
   @media (min-width: 601px) {
     .section-title {
       padding-left: 28px;
-    }
-  }
-
-  /* ---- Liquid chrome background ---- */
-  .obs-bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: #050505;
-    transform: translateZ(0);
-  }
-  .obs-half {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    background-image: url("/images/obsidian-bg.webp");
-    background-repeat: no-repeat;
-    background-size: auto 100%;
-    opacity: var(--obs-dim);
-  }
-  .obs-left {
-    left: 0;
-    background-position: left center;
-    -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 55%, transparent 100%);
-  }
-  .obs-right {
-    right: 0;
-    background-position: right center;
-    -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to left, #000 55%, transparent 100%);
-  }
-  .obs-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 50% 80% at 50% 50%,
-      rgba(5, 5, 5, 0.55),
-      transparent 80%
-    );
-  }
-  .obs-mobile {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100lvh;
-    background: url("/images/obsidian-bg-mobile.webp") center / cover no-repeat;
-    opacity: var(--obs-dim-portrait);
-  }
-  @media (max-aspect-ratio: 1/1) {
-    .obs-half {
-      display: none;
-    }
-    .obs-mobile {
-      display: block;
-    }
-    .obs-vignette {
-      background: radial-gradient(
-        ellipse 60% 80% at 50% 50%,
-        rgba(5, 5, 5, 0.45),
-        transparent 85%
-      );
     }
   }
 }

@@ -13,21 +13,21 @@ export const skills: TechItem[] = [
   { name: "Cybersecurity" },
 ];
 
-export const cybersecuritySkills: TechItem[] = [
+const cybersecuritySkills: TechItem[] = [
   { name: "Nmap" },
   { name: "Metasploitable Lab" },
   { name: "tshark" },
   { name: "Ethical Hacking" },
 ];
 
-export const networkingSkills: TechItem[] = [
+const networkingSkills: TechItem[] = [
   { name: "Wireshark" },
   { name: "Packet Tracer" },
   { name: "Routing & Switching" },
   { name: "TCP/IP" },
 ];
 
-export const systemsSkills: TechItem[] = [
+const systemsSkills: TechItem[] = [
   { name: "Kali Linux" },
   { name: "Linux Mint" },
   { name: "Windows 11" },
@@ -36,7 +36,7 @@ export const systemsSkills: TechItem[] = [
   { name: "Linux", icon: "/tech/linux.svg" },
 ];
 
-export const programmingSkills: TechItem[] = [
+const programmingSkills: TechItem[] = [
   { name: "Python (OOP)", icon: "/tech/python.svg" },
   { name: "C++" },
   { name: "Scripting" },
@@ -47,7 +47,7 @@ export const programmingSkills: TechItem[] = [
   { name: "PHP" },
 ];
 
-export const dataSkills: TechItem[] = [
+const dataSkills: TechItem[] = [
   { name: "MySQL", icon: "/tech/mysql.svg" },
   { name: "XAMPP" },
   { name: "JSON" },

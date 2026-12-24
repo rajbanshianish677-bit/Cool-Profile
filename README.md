@@ -97,19 +97,17 @@ This runs the Vite dev server and the local API server in parallel. Vite forward
 ## Project Structure
 
 ```
-├── api/                 # GitHub data handler (Vercel + shared logic)
+├── api/                 # Shared GitHub data handler
 ├── functions/           # Cloudflare Pages Function for /api/github
 ├── public/              # Images, fonts, icons, resume PDFs, _headers
 ├── src/
 │   ├── components/      # UI components
-│   ├── data/            # Projects, blog posts, tech, social links
-│   ├── features/        # Theme toggle
+│   ├── data/            # Projects, tech, social links
 │   ├── lib/             # Utilities
 │   ├── pages/           # Route pages
 │   ├── providers/       # Theme provider
 │   └── index.css        # Global styles and Tailwind configuration
 ├── server.ts            # Local API server for development (Bun.serve)
-├── vercel.json          # Bun version, install/build commands, rewrites for API and client-side routes
 └── vite.config.ts       # Vite and API proxy configuration
 ```
 

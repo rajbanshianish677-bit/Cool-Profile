@@ -32,13 +32,13 @@ import {
 import { cn } from "@/lib/utils";
 
 /** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */
-export const bookshelfMessages = {
+const bookshelfMessages = {
   label: "Bookshelf",
   book: "{title}",
   bookWithAuthor: "{title} by {author}",
 };
 
-export type BookshelfMessages = typeof bookshelfMessages;
+type BookshelfMessages = typeof bookshelfMessages;
 
 export type BookshelfBook = {
   /** Unique key for the book, used in `value` and `onValueChange`. */
@@ -171,7 +171,7 @@ export function Bookshelf({
   labels,
   className,
 }: BookshelfProps) {
-  const t = useMessages("bookshelf", bookshelfMessages, labels);
+  const t = useMessages(bookshelfMessages, labels);
   const reduce = useReducedMotion() ?? false;
   const canHover = useHoverCapable();
 

@@ -7,41 +7,6 @@ let context: AudioContext | null = null;
 let master: GainNode | null = null;
 let users = 0;
 
-/** Settings one mounted `SoundProvider` asks for. */
-export interface SoundSettingsEntry {
-  /** Nesting depth: the deepest provider decides. */
-  depth: number;
-  enabled: boolean;
-  volume: number;
-}
-
-const providers = new Set<SoundSettingsEntry>();
-let allowed = true;
-let volume = 1;
-
-function applySettings() {
-  let chosen: SoundSettingsEntry | undefined;
-  for (const entry of providers) {
-    if (!chosen || entry.depth >= chosen.depth) chosen = entry;
-  }
-  allowed = chosen?.enabled ?? true;
-  volume = Math.min(1, Math.max(0, chosen?.volume ?? 1));
-  if (master) master.gain.value = volume;
-}
-
-/** Registers a provider's settings; call `update` after changing the entry and the returned release function when the provider unmounts. */
-export function registerSoundSettings(entry: SoundSettingsEntry) {
-  providers.add(entry);
-  applySettings();
-  return {
-    update: applySettings,
-    release() {
-      providers.delete(entry);
-      applySettings();
-    },
-  };
-}
-
 /** Registers a sound player. Call the returned function when the player is disposed; the context closes after the last one. */
 export function retainAudioContext() {
   users++;
@@ -58,9 +23,8 @@ export function retainAudioContext() {
   };
 }
 
-/** The shared context, created on first call and resumed if suspended. Null during SSR, in browsers without Web Audio, and while sounds are muted or at zero volume. */
+/** The shared context, created on first call and resumed if suspended. Null during SSR and in browsers without Web Audio. */
 export function getAudioContext(): AudioContext | null {
-  if (!allowed || volume <= 0) return null;
   if (!context) {
     if (typeof window === "undefined") return null;
     const Ctor =
@@ -75,19 +39,9 @@ export function getAudioContext(): AudioContext | null {
   return context;
 }
 
-/** The node every player connects to: the page-wide volume, then the speakers. */
-export function audioOutput(ctx: AudioContext): AudioNode {
-  if (master?.context !== ctx) {
-    master = ctx.createGain();
-    master.gain.value = volume;
-    master.connect(ctx.destination);
-  }
-  return master;
-}
-
 const gains = new WeakMap<BaseAudioContext, Map<string, GainNode>>();
 
-/** A player's own level, made once per context and routed into `audioOutput`. */
+/** A player's own level, made once per context and routed to the speakers. */
 export function playerGain(
   ctx: AudioContext,
   key: string,
@@ -100,9 +54,13 @@ export function playerGain(
   }
   let gain = byKey.get(key);
   if (!gain) {
+    if (master?.context !== ctx) {
+      master = ctx.createGain();
+      master.connect(ctx.destination);
+    }
     gain = ctx.createGain();
     gain.gain.value = level;
-    gain.connect(audioOutput(ctx));
+    gain.connect(master);
     byKey.set(key, gain);
   }
   return gain;

@@ -306,45 +306,6 @@
   contain-intrinsic-size: auto 480px;
 }
 
-@keyframes hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-enter {
-  animation: hero-enter 0.35s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
-}
-
-.hero-enter-delay {
-  animation-delay: 70ms;
-}
-
-@keyframes dot-flicker {
-  0%,
-  100% {
-    opacity: 0.12;
-    transform: scale(0.75);
-  }
-  25% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.2;
-    transform: scale(0.85);
-  }
-  75% {
-    opacity: 0.9;
-    transform: scale(1.05);
-  }
-}
-
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);

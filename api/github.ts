@@ -96,9 +96,3 @@ export async function githubHandler(req: Request, githubToken?: string) {
     );
   }
 }
-
-export default {
-  fetch(req: Request) {
-    return githubHandler(req, Bun.env.GITHUB_TOKEN);
-  },
-};

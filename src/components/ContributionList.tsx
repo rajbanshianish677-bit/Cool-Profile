@@ -13,7 +13,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-export const StatusIcon = ({
+const StatusIcon = ({
   status,
   type,
 }: {
