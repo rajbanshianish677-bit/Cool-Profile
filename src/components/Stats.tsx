@@ -605,6 +605,14 @@ const GitHubActivity = ({
   const reduceMotion = useReducedMotion();
   const uid = React.useId();
   const [openState, setOpenState] = React.useState(defaultOpen);
+  const [fetchError, setFetchError] = React.useState(false);
+  const handleStateChange = React.useCallback(
+    (loading: boolean, error: boolean) => {
+      setFetchError(error);
+      onStateChange?.(loading, error);
+    },
+    [onStateChange],
+  );
 
   const open = openProp ?? openState;
   const toggle = React.useCallback(() => {
@@ -615,7 +623,7 @@ const GitHubActivity = ({
   const needsFetch = !contributionsProp.length;
   const fetched = useGitHubUser(
     needsFetch ? username : undefined,
-    onStateChange,
+    handleStateChange,
   );
   const placeholder = React.useMemo(
     () => (username ? emptyDays(weeksFor(months)) : []),
@@ -684,22 +692,38 @@ const GitHubActivity = ({
         className="glass pointer-events-none absolute inset-0 -z-10"
       />
 
-      {/* Heading: total contribution count + year */}
-      <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
-        <CountUp value={total} reduceMotion={reduceMotion} /> contributions
-        {displayYear ? ` in ${displayYear}` : ""}
-      </p>
+      {fetchError && !fetched ? (
+        <p className="px-1 py-2 text-[13px] text-muted-foreground">
+          Couldn't load GitHub activity.{" "}
+          <a
+            className="underline underline-offset-2 hover:text-foreground"
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub
+          </a>
+        </p>
+      ) : (
+        <>
+          {/* Heading: total contribution count + year */}
+          <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
+            <CountUp value={total} reduceMotion={reduceMotion} /> contributions
+            {displayYear ? ` in ${displayYear}` : ""}
+          </p>
 
-      <ContributionGrid
-        gridKey={activeHandle}
-        contributions={contributions}
-        scale={scale}
-        cellSize={cellSize}
-        months={months}
-        showMonths={showMonths}
-        label={heading}
-        reduceMotion={reduceMotion}
-      />
+          <ContributionGrid
+            gridKey={activeHandle}
+            contributions={contributions}
+            scale={scale}
+            cellSize={cellSize}
+            months={months}
+            showMonths={showMonths}
+            label={heading}
+            reduceMotion={reduceMotion}
+          />
+        </>
+      )}
 
       {/* Floating repos panel — collapsed at bottom, expands to full overlay */}
       {repos.length > 0 && (

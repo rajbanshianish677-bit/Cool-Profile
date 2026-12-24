@@ -12,7 +12,8 @@
     "postcss-selector-parser": "^6.1.6"
   },
   "scripts": {
-    "dev": "bunx --bun vite",
+    "dev": "bun run --parallel dev:web dev:api",
+    "dev:web": "bunx --bun vite",
     "dev:api": "bun server.ts",
     "build": "bun check && bunx --bun vite build",
     "check": "bun check",
