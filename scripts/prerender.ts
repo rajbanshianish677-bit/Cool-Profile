@@ -9,12 +9,21 @@ const entry = (await import(entryPath)) as {
   prerenderRoutes: string[];
   routeMeta: Record<
     string,
-    { title: string; description: string; noindex?: boolean }
+    {
+      title: string;
+      description: string;
+      ogType?: "website" | "profile" | "article";
+      noindex?: boolean;
+      priority?: string;
+      changefreq?: "weekly" | "monthly";
+      jsonLd?: Record<string, unknown>[];
+    }
   >;
   siteUrl: string;
+  buildLlmsTxt: () => string;
   render: (url: string) => Promise<string>;
 };
-const { prerenderRoutes, routeMeta, siteUrl, render } = entry;
+const { prerenderRoutes, routeMeta, siteUrl, buildLlmsTxt, render } = entry;
 
 const dist = path.resolve(import.meta.dirname, "../dist");
 const rawTemplate = readFileSync(path.join(dist, "index.html"), "utf8");
@@ -42,21 +51,26 @@ const template = rawTemplate.replace(
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+const serializeJsonLd = (data: Record<string, unknown>) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
+
 for (const route of prerenderRoutes) {
   const appHtml = await render(route);
   const meta = routeMeta[route] ?? routeMeta["/"];
   const url = `${siteUrl}${route === "/" ? "/" : route}`;
-  const html = template
+  const ogType = meta.ogType ?? "website";
+  const jsonLdTags = (meta.jsonLd ?? [])
+    .map(
+      (schema) =>
+        `    <script type="application/ld+json">${serializeJsonLd(schema)}</script>`,
+    )
+    .join("\n");
+
+  let html = template
     .replace(/<title>.*?<\/title>/s, `<title>${esc(meta.title)}</title>`)
     .replace(
-      "</head>",
-      meta.noindex
-        ? '    <meta name="robots" content="noindex" />\n  </head>'
-        : "</head>",
-    )
-    .replace(
-      /<link rel="canonical" href="[^"]*"/,
-      `<link rel="canonical" href="${url}"`,
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
+      `<meta name="robots" content="${meta.noindex ? "noindex, nofollow" : "index, follow"}" />`,
     )
     .replace(
       /<meta(\s+)name="title"(\s+)content="[^"]*"/g,
@@ -65,6 +79,10 @@ for (const route of prerenderRoutes) {
     .replace(
       /<meta(\s+)name="description"(\s+)content="[^"]*"/g,
       `<meta$1name="description"$2content="${esc(meta.description)}"`,
+    )
+    .replace(
+      /<meta(\s+)property="og:type"(\s+)content="[^"]*"/g,
+      `<meta$1property="og:type"$2content="${ogType}"`,
     )
     .replace(
       /<meta(\s+)property="og:url"(\s+)content="[^"]*"/g,
@@ -92,6 +110,17 @@ for (const route of prerenderRoutes) {
     )
     .replace(marker, `<div id="root">${appHtml}</div>`);
 
+  html = meta.noindex
+    ? html.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/>/, "")
+    : html.replace(
+        /<link rel="canonical" href="[^"]*"/,
+        `<link rel="canonical" href="${url}"`,
+      );
+
+  if (jsonLdTags) {
+    html = html.replace("</head>", `${jsonLdTags}\n  </head>`);
+  }
+
   const target =
     route === "/"
       ? path.join(dist, "index.html")
@@ -102,4 +131,47 @@ for (const route of prerenderRoutes) {
   writeFileSync(target, html);
   console.log(`prerendered ${route}`);
 }
-console.log(`Done: ${prerenderRoutes.length} pages`);
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemapEntries = prerenderRoutes
+  .filter((route) => !routeMeta[route]?.noindex)
+  .map((route) => {
+    const meta = routeMeta[route];
+    const loc = `${siteUrl}${route === "/" ? "/" : route}`;
+    const changefreq = meta?.changefreq ?? "monthly";
+    const priority = meta?.priority ?? "0.64";
+    return [
+      "  <url>",
+      `    <loc>${esc(loc)}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <changefreq>${changefreq}</changefreq>`,
+      `    <priority>${priority}</priority>`,
+      "  </url>",
+    ].join("\n");
+  })
+  .join("\n");
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  sitemapEntries,
+  "</urlset>",
+  "",
+].join("\n");
+writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
+
+const robots = [
+  "User-agent: *",
+  "Allow: /",
+  "",
+  `Sitemap: ${siteUrl}/sitemap.xml`,
+  `# llms.txt: ${siteUrl}/llms.txt`,
+  "",
+].join("\n");
+writeFileSync(path.join(dist, "robots.txt"), robots);
+
+writeFileSync(path.join(dist, "llms.txt"), buildLlmsTxt());
+
+console.log(
+  `Done: ${prerenderRoutes.length} pages, sitemap.xml, robots.txt, llms.txt`,
+);
