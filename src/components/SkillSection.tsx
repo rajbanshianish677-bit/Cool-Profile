@@ -14,7 +14,7 @@ const SkillSection = () => {
         <button
           type="button"
           onClick={() => setIsInline(!isInline)}
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:border-foreground/20 hover:bg-foreground/[0.1] hover:text-foreground sm:h-8 sm:w-8"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:border-foreground/20 hover:bg-foreground/[0.1] hover:text-foreground"
           title={isInline ? "Show animated rows" : "Show inline"}
           aria-label={isInline ? "Show animated rows" : "Show inline view"}
           aria-pressed={isInline}

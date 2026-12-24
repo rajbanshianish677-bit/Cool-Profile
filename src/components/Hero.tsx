@@ -117,9 +117,9 @@ const Hero = () => {
             </span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 sm:relative sm:pt-10">
-            <div className="flex w-full sm:contents">
-              <span className="hero-bubble pointer-events-none max-w-full rounded-full border border-foreground/15 bg-popover px-3 py-1.5 text-xs font-medium text-foreground shadow-lg sm:absolute sm:bottom-full sm:left-[180px] sm:z-10 sm:mb-3 sm:max-w-none sm:whitespace-nowrap">
+          <div className="flex flex-wrap items-center gap-3 pt-4 sm:pt-10">
+            <div className="flex w-full sm:hidden">
+              <span className="hero-bubble pointer-events-none max-w-full rounded-full border border-foreground/15 bg-popover px-3 py-1.5 text-xs font-medium text-foreground shadow-lg">
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     aria-hidden="true"
@@ -138,15 +138,30 @@ const Hero = () => {
                 aria-hidden="true"
               />
             </Link>
-            <a
-              href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-glass min-h-11 sm:min-h-0"
-            >
-              Resume
-              <BookText size={15} aria-hidden="true" />
-            </a>
+            <div className="relative inline-flex">
+              <span className="hero-bubble pointer-events-none hidden sm:block sm:absolute sm:bottom-full sm:left-1/2 sm:z-10 sm:mb-3 sm:-translate-x-1/2 sm:whitespace-nowrap rounded-full border border-foreground/15 bg-popover px-3 py-1.5 text-xs font-medium text-foreground shadow-lg">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                  />
+                  Open to internships &amp; learning opportunities
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-r border-b border-foreground/15 bg-popover"
+                />
+              </span>
+              <a
+                href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-glass min-h-11 sm:min-h-0"
+              >
+                Resume
+                <BookText size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

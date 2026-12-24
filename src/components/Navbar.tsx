@@ -44,7 +44,7 @@ const ThemeSwitch = ({
     type="button"
     onClick={onToggle}
     aria-label="Toggle theme"
-    className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-foreground/20 hover:bg-foreground/[0.1] active:scale-90 sm:h-9 sm:w-9"
+    className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-foreground/20 hover:bg-foreground/[0.1] active:scale-90"
   >
     <span
       key={animKey}
@@ -220,7 +220,7 @@ const Navbar = () => {
             <ThemeSwitch animKey={iconAnimKey} onToggle={toggleTheme} />
             <button
               type="button"
-              className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.1] hover:text-foreground sm:h-9 sm:w-9"
+              className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.1] hover:text-foreground"
               onClick={() => setIsOpen((open) => !open)}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
