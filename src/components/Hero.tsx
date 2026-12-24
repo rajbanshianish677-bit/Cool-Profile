@@ -79,7 +79,7 @@ const Hero = () => {
               />
             </Link>
             <a
-              href="/Anish_Rajbanshi_CV.pdf"
+              href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
               target="_blank"
               rel="noreferrer"
               className="btn-glass"
