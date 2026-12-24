@@ -7,6 +7,9 @@ const QuoteSection = () => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const interval = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % quotes.length);
     }, 10000);
@@ -18,44 +21,38 @@ const QuoteSection = () => {
   return (
     <>
       {/* Separator */}
-      <div className="flex items-center justify-center gap-3 px-6 mt-8">
-        <span className="flex-1 h-px bg-border/60" />
-        <span className="text-muted-foreground text-base leading-none translate-y-">
-          &#9672;
-        </span>
-        <span className="flex-1 h-px bg-border/60" />
-      </div>
+      <div className="mx-6 mt-8 border-t border-border/60" aria-hidden="true" />
 
       <section
         id="quotes"
-        className="flex flex-col pt-12 px-6 gap-2 items-center"
+        className="flex flex-col items-center gap-2 px-6 pt-12"
       >
         {/* Quote Container */}
-        <div className="w-full max-w-xl mx-auto min-h-24 flex items-center justify-center">
+        <div className="mx-auto flex min-h-24 w-full max-w-xl items-center justify-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.6 }}
-              className="relative w-full pb-6"
+              transition={{ duration: 0.5 }}
+              className="w-full"
             >
               <p
-                className="text-muted-foreground italic text-base md:text-lg text-center"
+                className="text-center text-base text-pretty italic text-muted-foreground md:text-lg"
                 style={{ fontFamily: "'Lora', serif" }}
               >
-                "{current.text}"
+                &ldquo;{current.text}&rdquo;
               </p>
               {current.author && (
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="absolute bottom-0 right-0 text-muted-foreground italic text-base"
+                  transition={{ delay: 0.25, duration: 0.35 }}
+                  className="mt-3 text-right text-base italic text-muted-foreground"
                   style={{ fontFamily: "'Lora', serif" }}
                 >
-                  — {current.author}
+                  &mdash; {current.author}
                 </motion.p>
               )}
             </motion.div>

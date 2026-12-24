@@ -21,7 +21,7 @@ const focusAreas = [
 const EducationSection = () => {
   return (
     <section id="education" className="w-full space-y-6">
-      <p className="section-title">Education</p>
+      <h2 className="section-title">Education</h2>
       <div className="glass p-5 sm:p-6">
         <div className="flex items-start gap-4">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/[0.05] text-foreground">
@@ -29,7 +29,7 @@ const EducationSection = () => {
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-              <h2 className="text-base font-medium tracking-tight text-foreground sm:text-[17px]">
+              <h3 className="text-base font-medium tracking-tight text-foreground sm:text-[17px]">
                 <a
                   href={COURSE_URL}
                   target="_blank"
@@ -45,8 +45,8 @@ const EducationSection = () => {
                     aria-hidden="true"
                   />
                 </a>
-              </h2>
-              <span className="shrink-0 rounded-full border border-foreground/10 bg-foreground/[0.04] px-2.5 py-0.5 text-xs text-muted-foreground">
+              </h3>
+              <span className="shrink-0 rounded-full border border-foreground/10 bg-foreground/[0.04] px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">
                 Nov 2025 &ndash; Present
               </span>
             </div>

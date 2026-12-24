@@ -91,15 +91,17 @@ function monthLabels(weeks: Contribution[][]) {
   return labels;
 }
 
-function useGitHubUser(login: string) {
+function useGitHubUser(login: string, retryKey: number) {
   const [state, setState] = React.useState<{
     contributions?: Contribution[];
     repos?: Repo[];
     error?: boolean;
-  }>({});
+    loading: boolean;
+  }>({ loading: true });
 
   React.useEffect(() => {
     let active = true;
+    setState({ loading: true });
     fetch(`/api/github?username=${encodeURIComponent(login)}`)
       .then(async (res) => {
         const json = (await res
@@ -117,21 +119,22 @@ function useGitHubUser(login: string) {
           !Array.isArray(json.contributions) ||
           json.contributions.length === 0
         ) {
-          setState({ error: true });
+          setState({ error: true, loading: false });
           return;
         }
         setState({
           contributions: json.contributions,
           repos: Array.isArray(json.repos) ? json.repos : [],
+          loading: false,
         });
       })
       .catch(() => {
-        if (active) setState({ error: true });
+        if (active) setState({ error: true, loading: false });
       });
     return () => {
       active = false;
     };
-  }, [login]);
+  }, [login, retryKey]);
 
   return state;
 }
@@ -198,7 +201,11 @@ const Stats = ({
   username?: string;
   className?: string;
 }) => {
-  const { contributions, repos, error } = useGitHubUser(username);
+  const [retryKey, setRetryKey] = React.useState(0);
+  const { contributions, repos, error, loading } = useGitHubUser(
+    username,
+    retryKey,
+  );
   const days = React.useMemo(
     () => (contributions?.length ? contributions : emptyDays()),
     [contributions],
@@ -212,17 +219,32 @@ const Stats = ({
 
   return (
     <section id="stats" className="w-full space-y-4">
-      <p className="section-title">GitHub Activity</p>
+      <h2 className="section-title">GitHub Activity</h2>
       <div
         data-slot="github-activity"
+        aria-busy={loading}
         className={cn(
           "glass relative isolate max-w-full overflow-hidden rounded-(--r-card) p-4 text-foreground",
           className,
         )}
       >
-        {error && !contributions ? (
-          <p className="px-1 py-2 text-[13px] text-muted-foreground">
-            Couldn't load GitHub activity.{" "}
+        {loading ? (
+          <div className="space-y-3 px-1 py-2">
+            <p className="text-[13px] text-muted-foreground">
+              Loading GitHub activity&hellip;
+            </p>
+            <div className="h-[111px] w-full animate-pulse rounded-lg bg-foreground/[0.06]" />
+          </div>
+        ) : error && !contributions ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-1 py-2 text-[13px] text-muted-foreground">
+            <span>Couldn&rsquo;t load GitHub activity.</span>
+            <button
+              type="button"
+              onClick={() => setRetryKey((k) => k + 1)}
+              className="cursor-pointer underline underline-offset-2 hover:text-foreground"
+            >
+              Retry
+            </button>
             <a
               className="underline underline-offset-2 hover:text-foreground"
               href={`https://github.com/${username}`}
@@ -231,13 +253,13 @@ const Stats = ({
             >
               View on GitHub
             </a>
-          </p>
+          </div>
         ) : (
           <>
-            <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
+            <p className="mb-3 px-1 text-[13px] font-normal tabular-nums text-foreground">
               {total} contributions{year ? ` in ${year}` : ""}
             </p>
-            <div className="w-full overflow-hidden">
+            <div className="w-full overflow-x-auto pb-1">
               <ActivityGrid contributions={days} label={heading} />
             </div>
             {repos && repos.length > 0 && (
@@ -248,7 +270,7 @@ const Stats = ({
                     href={repo.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    className="flex min-h-9 items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:min-h-0"
                   >
                     {repo.avatarUrl && (
                       <img
@@ -261,7 +283,10 @@ const Stats = ({
                       />
                     )}
                     <span>{repo.name}</span>
-                    <span className="tabular-nums">★ {repo.count}</span>
+                    <span className="tabular-nums">
+                      <span aria-hidden="true">&#9733;</span> {repo.count}
+                      <span className="sr-only"> stars</span>
+                    </span>
                   </a>
                 ))}
               </div>

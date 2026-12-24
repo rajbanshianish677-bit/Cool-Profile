@@ -55,10 +55,10 @@ const BookshelfSection = () => (
   <section id="bookshelf" className="w-full space-y-2">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <p className="text-sm font-light text-muted-foreground sm:text-[15px]">
-        Aside from coursework, here's what I've been reading.
+        Aside from coursework, here&rsquo;s what I&rsquo;ve been reading.
       </p>
       <p className="text-xs text-muted-foreground/75">
-        Click a book to view details.
+        Select a book or use arrow keys to view its cover.
       </p>
     </div>
     <Bookshelf books={books} height={260} defaultValue={books[4].id} />

@@ -28,7 +28,7 @@ const Hero = () => {
 
   return (
     <section
-      className="relative flex min-h-[100svh] flex-col justify-center pt-20 pb-16"
+      className="relative flex min-h-[100dvh] flex-col justify-center pt-20 pb-16"
       id="home"
     >
       <div className="space-y-5 sm:space-y-6">
@@ -37,18 +37,18 @@ const Hero = () => {
             <img
               src={`${import.meta.env.BASE_URL}images/anish.webp`}
               alt="Anish Rajbanshi"
-              decoding="async"
+              fetchPriority="high"
               width={176}
               height={176}
-              className="block h-36 w-36 shrink-0 object-cover object-center sm:h-44 sm:w-44"
+              className="block h-24 w-24 shrink-0 object-cover object-center sm:h-44 sm:w-44"
             />
           </div>
-          <div className="flex flex-col justify-center gap-2">
-            <h1 className="flex items-center gap-2 text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl md:text-[2.6rem]">
+          <div className="flex min-w-0 flex-col justify-center gap-2">
+            <h1 className="flex items-center gap-1.5 text-[clamp(1.375rem,4.5vw,2.6rem)] font-medium leading-tight tracking-tight text-foreground sm:gap-2">
               <span>Anish Rajbanshi</span>
               <svg
                 viewBox="0 0 22 22"
-                className="h-6 w-6 shrink-0 translate-y-[1px] sm:h-7 sm:w-7"
+                className="h-5 w-5 shrink-0 translate-y-[1px] sm:h-7 sm:w-7"
                 aria-label="Verified"
                 role="img"
               >
@@ -88,7 +88,7 @@ const Hero = () => {
         </div>
 
         <div className="space-y-5">
-          <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
+          <h2 className="text-[clamp(1.375rem,3vw,2.15rem)] font-normal leading-[1.3] tracking-tight text-balance text-foreground">
             <span key={roleIndex} className="hero-word-animate inline-block">
               {heroRoles[roleIndex].lead}
               {heroRoles[roleIndex].suffix ? (
@@ -101,9 +101,9 @@ const Hero = () => {
               ) : null}
             </span>
           </h2>
-          <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            "Curiosity drives learning." I build networks, Linux labs, and
-            software. Focused on{" "}
+          <p className="max-w-[65ch] text-base font-light leading-7 text-pretty text-muted-foreground sm:text-lg sm:leading-8">
+            &ldquo;Curiosity drives learning.&rdquo; I build networks, Linux
+            labs, and software. Focused on{" "}
             <span className="inline align-middle">
               {skills.map((skill) => (
                 <span
@@ -117,53 +117,47 @@ const Hero = () => {
             </span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-10 sm:pt-9">
-            <Link to="/contact" className="btn-primary">
+          <div className="flex flex-wrap items-center gap-3 pt-4 sm:relative sm:pt-10">
+            <div className="flex w-full sm:contents">
+              <span className="hero-bubble pointer-events-none max-w-full rounded-full border border-foreground/15 bg-popover px-3 py-1.5 text-xs font-medium text-foreground shadow-lg sm:absolute sm:bottom-full sm:left-[180px] sm:z-10 sm:mb-3 sm:max-w-none sm:whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                  />
+                  Open to internships &amp; learning opportunities
+                </span>
+              </span>
+            </div>
+            <Link to="/contact" className="btn-primary min-h-11 sm:min-h-0">
               Get in Touch
               <ChevronRight
                 className="nudge-right"
                 size={14}
                 strokeWidth={2.25}
+                aria-hidden="true"
               />
             </Link>
-            <div className="relative inline-flex">
-              <span className="hero-bubble pointer-events-none absolute right-0 bottom-full z-10 mb-3 whitespace-nowrap rounded-full border border-foreground/15 bg-popover/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur-md sm:right-auto sm:left-1/2 sm:-translate-x-1/2">
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
-                  />
-                  Open to internships &amp; learning opportunities
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute right-8 -bottom-1 h-2 w-2 rotate-45 border-r border-b border-foreground/15 bg-popover/95 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
-                />
-              </span>
-              <a
-                href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-glass"
-              >
-                Resume
-                <BookText size={15} />
-              </a>
-            </div>
+            <a
+              href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-glass min-h-11 sm:min-h-0"
+            >
+              Resume
+              <BookText size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
 
-      <a
-        href="#skills"
+      <Link
+        to="/#skills"
         aria-label="Scroll down"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground/70 transition-colors hover:text-foreground"
+        className="absolute bottom-3 left-1/2 -translate-x-1/2 p-3 text-muted-foreground/70 transition-[color,transform] duration-200 hover:translate-y-0.5 hover:text-foreground"
       >
-        <ChevronDown
-          className="size-5 motion-safe:animate-bounce"
-          aria-hidden="true"
-        />
-      </a>
+        <ChevronDown className="size-5" aria-hidden="true" />
+      </Link>
     </section>
   );
 };

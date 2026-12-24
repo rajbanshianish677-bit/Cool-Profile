@@ -10,14 +10,20 @@ const SkillSection = () => {
   return (
     <section id="skills" className="w-full space-y-6">
       <div className="flex items-center justify-between">
-        <p className="section-title">Technologies</p>
+        <h2 className="section-title">Technologies</h2>
         <button
+          type="button"
           onClick={() => setIsInline(!isInline)}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-muted-foreground transition-colors duration-180 hover:bg-white/10 hover:text-foreground"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.04] text-muted-foreground transition-colors duration-180 hover:border-foreground/20 hover:bg-foreground/[0.1] hover:text-foreground sm:h-8 sm:w-8"
           title={isInline ? "Show animated rows" : "Show inline"}
-          aria-label="Toggle inline view"
+          aria-label={isInline ? "Show animated rows" : "Show inline view"}
+          aria-pressed={isInline}
         >
-          {isInline ? <List size={16} /> : <LayoutGrid size={16} />}
+          {isInline ? (
+            <List size={16} aria-hidden="true" />
+          ) : (
+            <LayoutGrid size={16} aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -36,7 +42,7 @@ const SkillSection = () => {
         </div>
       ) : (
         // Edge fade uses a mask (not a solid colour) so the background stays visible
-        <div className="flex flex-col gap-4 [-webkit-mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)] [mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)]">
+        <div className="flex flex-col gap-4 [-webkit-mask-image:linear-gradient(to_right,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_right,transparent,black_32px,black_calc(100%-32px),transparent)] sm:[-webkit-mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)]">
           {skillRows.map((row) => (
             <SkillRow
               key={`${row.direction}-${row.items[0].name}`}
