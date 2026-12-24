@@ -26,7 +26,10 @@ const QuoteSection = () => {
         <span className="flex-1 h-px bg-border/60" />
       </div>
 
-      <section className="flex flex-col pt-12 px-6 gap-2 items-center">
+      <section
+        id="quotes"
+        className="flex flex-col pt-12 px-6 gap-2 items-center"
+      >
         {/* Quote Container */}
         <div className="w-full max-w-xl mx-auto min-h-24 flex items-center justify-center">
           <AnimatePresence mode="wait">

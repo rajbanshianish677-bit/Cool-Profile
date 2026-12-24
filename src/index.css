@@ -306,6 +306,11 @@
   contain-intrinsic-size: auto 480px;
 }
 
+section[id],
+[data-slot-html] {
+  scroll-margin-top: 96px;
+}
+
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);

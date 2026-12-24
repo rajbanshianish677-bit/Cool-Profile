@@ -4,7 +4,25 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { prefetchRoute } from "@/lib/prefetch";
 
-const navItems = [{ href: "/projects", label: "Projects" }];
+const navItems = [
+  { href: "/#home", label: "Home" },
+  { href: "/#stats", label: "GitHub" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#bookshelf", label: "Bookshelf" },
+  { href: "/#quotes", label: "Quotes" },
+  { href: "/contact", label: "Contact" },
+];
+
+const isActiveLink = (href: string, pathname: string, hash: string) => {
+  if (!href.startsWith("/#")) return pathname.startsWith(href);
+  const section = href.slice(2);
+  if (pathname !== "/") {
+    return section === "projects" && pathname.startsWith("/projects");
+  }
+  if (section === "home") return hash === "" || hash === "#home";
+  return hash === `#${section}`;
+};
 
 const themes = [
   { theme: "system", icon: TvMinimal },
@@ -53,6 +71,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const themeTimer = useRef<number | undefined>(undefined);
+  const suppressHideUntil = useRef(0);
 
   const changeTheme = (value: string) => {
     const root = document.documentElement;
@@ -74,6 +93,10 @@ const Navbar = () => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      if (performance.now() < suppressHideUntil.current) {
+        lastY = y;
+        return;
+      }
       if (y > lastY && y > 120) {
         setHidden(true);
         setIsOpen(false);
@@ -112,16 +135,24 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="isolate hidden flex-1 items-center justify-end gap-1 pr-3 md:flex">
+          <div className="isolate hidden flex-1 items-center justify-end gap-0.5 pr-2 lg:flex">
             {navItems.map(({ href, label }) => {
-              const isActive = location.pathname.startsWith(href);
+              const isActive = isActiveLink(
+                href,
+                location.pathname,
+                location.hash,
+              );
               return (
                 <Link
                   key={label}
                   to={href}
+                  onClick={() => {
+                    suppressHideUntil.current = performance.now() + 1700;
+                    setIsOpen(false);
+                  }}
                   onMouseEnter={() => prefetchRoute(href)}
                   onFocus={() => prefetchRoute(href)}
-                  className="nav-link relative whitespace-nowrap !px-3 !py-2 !text-base !font-light"
+                  className="nav-link relative whitespace-nowrap !px-2.5 !py-2 !text-[15px] !font-light"
                   data-active={isActive}
                 >
                   {isActive && (
@@ -135,18 +166,18 @@ const Navbar = () => {
 
           {/* Divider */}
           <div
-            className="mx-2 hidden h-6 w-px shrink-0 bg-foreground/10 md:block"
+            className="mx-2 hidden h-6 w-px shrink-0 bg-foreground/10 lg:block"
             aria-hidden="true"
           />
 
           {/* Theme Switcher */}
-          <div className="hidden shrink-0 items-center md:flex">
+          <div className="hidden shrink-0 items-center lg:flex">
             <ThemeSwitch value={currentTheme} onChange={changeTheme} />
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.06] hover:text-foreground md:hidden"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-180 hover:bg-foreground/[0.06] hover:text-foreground lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
             aria-expanded={isOpen}
@@ -169,7 +200,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-full max-w-[90%] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 motion-reduce:transition-none md:hidden ${
+        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex max-h-[calc(100dvh-128px)] w-full max-w-[90%] -translate-x-1/2 origin-top flex-col gap-3 overflow-y-auto rounded-3xl p-4 transition-all duration-200 motion-reduce:transition-none lg:hidden ${
           isOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0"
@@ -180,11 +211,14 @@ const Navbar = () => {
             <Link
               key={label}
               to={href}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                suppressHideUntil.current = performance.now() + 1700;
+                setIsOpen(false);
+              }}
               onMouseEnter={() => prefetchRoute(href)}
               onFocus={() => prefetchRoute(href)}
               className="nav-link !rounded-xl !px-3 !py-2.5 !text-base"
-              data-active={location.pathname.startsWith(href)}
+              data-active={isActiveLink(href, location.pathname, location.hash)}
             >
               {label}
             </Link>

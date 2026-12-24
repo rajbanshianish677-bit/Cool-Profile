@@ -44,6 +44,64 @@ export default function ScrollToTop() {
     // Opening a new page: jump to the top instantly
     if (navType !== NavigationType.Pop) {
       navState.hasNavigated = true;
+
+      // Section links: jump to the target and keep it aligned while lazy
+      // sections above finish hydrating, stopping as soon as the user scrolls.
+      const hash = location.hash.slice(1);
+      if (hash) {
+        const id = decodeURIComponent(hash);
+        const margin =
+          parseFloat(getComputedStyle(document.documentElement).fontSize) * 6;
+        const started = performance.now();
+        let raf = 0;
+        let stopped = false;
+        const stop = () => {
+          if (stopped) return;
+          stopped = true;
+          cancelAnimationFrame(raf);
+          window.removeEventListener("wheel", stop);
+          window.removeEventListener("touchstart", stop);
+          window.removeEventListener("pointerdown", stop);
+          window.removeEventListener("keydown", stop);
+        };
+        window.addEventListener("wheel", stop, { passive: true });
+        window.addEventListener("touchstart", stop, { passive: true });
+        window.addEventListener("pointerdown", stop, { passive: true });
+        window.addEventListener("keydown", stop);
+
+        const go = () => {
+          if (stopped) return;
+          const align = (el: Element) => {
+            const top = el.getBoundingClientRect().top;
+            if (Math.abs(top - margin) > 1) {
+              el.scrollIntoView({ behavior: "instant", block: "start" });
+            }
+          };
+          if (id === "home") {
+            if (window.scrollY > 0) {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }
+          } else {
+            const target = document.getElementById(id);
+            if (target) {
+              align(target);
+            } else {
+              const slot = document.querySelector(
+                `[data-slot-html="${CSS.escape(id)}"]`,
+              );
+              if (slot) align(slot);
+            }
+          }
+          if (performance.now() - started < 1500) {
+            raf = requestAnimationFrame(go);
+          } else {
+            stop();
+          }
+        };
+        raf = requestAnimationFrame(go);
+        return stop;
+      }
+
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return undefined;
     }
