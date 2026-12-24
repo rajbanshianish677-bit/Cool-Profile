@@ -17,32 +17,12 @@ export interface Project {
 const gh = (repo: string) => `https://github.com/rajbanshianish677-bit/${repo}`;
 const org = (repo: string) => `https://github.com/Byte-Quill/${repo}`;
 
+// Ordered by usefulness: security and complete systems first, demos last.
 export const projects: Project[] = [
-  {
-    name: "Tic-Tac-Toe AI",
-    imgSrc: "/projects/tic-tac-toe-ai.svg",
-    pinned: true,
-    description:
-      "A responsive Tic-Tac-Toe game built with HTML, CSS, and JavaScript.",
-    about:
-      "A responsive Tic-Tac-Toe game with a Minimax AI opponent, difficulty tiers, and an accessible UI.",
-    features: [
-      "Minimax opponent, difficulty tiers, accessible UI.",
-      "Responsive board for mobile and desktop.",
-      "Built with HTML, CSS, and JavaScript.",
-    ],
-    techStack: [
-      projectTech.html,
-      projectTech.css,
-      projectTech.javascript,
-      projectTech.ai,
-    ],
-    liveLink: "https://rajbanshianish677-bit.github.io/tic-tac-game/",
-    githubLink: gh("tic-tac-game"),
-  },
   {
     name: "Smart CCTV — Face Recognition Security System",
     imgSrc: "/projects/smart-cctv.svg",
+    pinned: true,
     description:
       "Real-time facial recognition surveillance: identify family members, detect intruders, and trigger alerts — using nothing more than a webcam.",
     about:
@@ -56,43 +36,6 @@ export const projects: Project[] = [
     techStack: [projectTech.python, projectTech.opencv, projectTech.ai],
     liveLink: org("smart_cctv"),
     githubLink: org("smart_cctv"),
-  },
-  {
-    name: "Caesar Cipher",
-    imgSrc: "/projects/caser-cipher.svg",
-    description:
-      "Encrypt, decrypt, and crack messages with the Caesar cipher in terminal, browser, or API.",
-    about:
-      "A Caesar cipher tool that encrypts, decrypts, and cracks messages — from the terminal, in the browser, or via API.",
-    features: [
-      "Encrypt and decrypt messages.",
-      "Crack cipher text automatically.",
-      "Terminal, browser, and API usage.",
-    ],
-    techStack: [projectTech.python, projectTech.html, projectTech.javascript],
-    liveLink: gh("caser-cipher"),
-    githubLink: gh("caser-cipher"),
-  },
-  {
-    name: "Password Vault + Strength Checker",
-    imgSrc: "/projects/password-strength.svg",
-    description:
-      "Check your password strength, with a vault for multiple passwords.",
-    about:
-      "A website to manage multiple passwords, with a Python password strength checker. Entries show a live-computed strength badge, sorted weakest-first.",
-    features: [
-      "Vault: add, view, and delete password entries.",
-      "Live strength badge per entry, sorted weakest-first.",
-      "Python strength checker tool.",
-    ],
-    techStack: [
-      projectTech.python,
-      projectTech.html,
-      projectTech.css,
-      projectTech.javascript,
-    ],
-    liveLink: "https://password-strength-swart.vercel.app/checker",
-    githubLink: gh("password-strength"),
   },
   {
     name: "Digital Library Management System",
@@ -138,36 +81,41 @@ export const projects: Project[] = [
     githubLink: org("file-manager"),
   },
   {
-    name: "Flowers",
-    imgSrc: "/projects/flowers.svg",
+    name: "Password Vault + Strength Checker",
+    imgSrc: "/projects/password-strength.svg",
     description:
-      "A premium interactive generative flower gallery hand-coded from SVG paths, gradients, and filters.",
+      "Check your password strength, with a vault for multiple passwords.",
     about:
-      "An interactive generative flower gallery built entirely from SVG paths, gradients, and filters — no images, no frameworks, no external requests.",
+      "A website to manage multiple passwords, with a Python password strength checker. Entries show a live-computed strength badge, sorted weakest-first.",
     features: [
-      "Generative flowers drawn with SVG geometry.",
-      "No images, frameworks, or external requests.",
-      "Live at GitHub Pages.",
+      "Vault: add, view, and delete password entries.",
+      "Live strength badge per entry, sorted weakest-first.",
+      "Python strength checker tool.",
     ],
-    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
-    liveLink: "https://rajbanshianish677-bit.github.io/flowers/",
-    githubLink: gh("flowers"),
+    techStack: [
+      projectTech.python,
+      projectTech.html,
+      projectTech.css,
+      projectTech.javascript,
+    ],
+    liveLink: "https://password-strength-swart.vercel.app/checker",
+    githubLink: gh("password-strength"),
   },
   {
-    name: "Vercel Plugin",
-    imgSrc: "/projects/vercel-plugin.svg",
+    name: "Caesar Cipher",
+    imgSrc: "/projects/caser-cipher.svg",
     description:
-      "Comprehensive Vercel ecosystem plugin with a relational knowledge graph, skills, and specialized agents.",
+      "Encrypt, decrypt, and crack messages with the Caesar cipher in terminal, browser, or API.",
     about:
-      "A plugin that turns any AI agent into a Vercel expert: relational knowledge graph, skills for every major product, specialized agents, and Vercel conventions. Supported on Claude Code, Cursor, and GitHub Copilot CLI.",
+      "A Caesar cipher tool that encrypts, decrypts, and cracks messages — from the terminal, in the browser, or via API.",
     features: [
-      "Relational knowledge graph of the Vercel ecosystem.",
-      "Skills and agents for major Vercel products.",
-      "Works across Claude Code, Cursor, and Copilot CLI.",
+      "Encrypt and decrypt messages.",
+      "Crack cipher text automatically.",
+      "Terminal, browser, and API usage.",
     ],
-    techStack: [projectTech.typescript, projectTech.javascript],
-    liveLink: "https://vercel.com/docs/agent-resources/vercel-plugin",
-    githubLink: gh("vercel-plugin"),
+    techStack: [projectTech.python, projectTech.html, projectTech.javascript],
+    liveLink: gh("caser-cipher"),
+    githubLink: gh("caser-cipher"),
   },
   {
     name: "Bank System — Advanced OOP Banking",
@@ -184,5 +132,42 @@ export const projects: Project[] = [
     techStack: [projectTech.python, projectTech.oop],
     liveLink: gh("bank-sys"),
     githubLink: gh("bank-sys"),
+  },
+  {
+    name: "Tic-Tac-Toe AI",
+    imgSrc: "/projects/tic-tac-toe-ai.svg",
+    description:
+      "A responsive Tic-Tac-Toe game built with HTML, CSS, and JavaScript.",
+    about:
+      "A responsive Tic-Tac-Toe game with a Minimax AI opponent, difficulty tiers, and an accessible UI.",
+    features: [
+      "Minimax opponent, difficulty tiers, accessible UI.",
+      "Responsive board for mobile and desktop.",
+      "Built with HTML, CSS, and JavaScript.",
+    ],
+    techStack: [
+      projectTech.html,
+      projectTech.css,
+      projectTech.javascript,
+      projectTech.ai,
+    ],
+    liveLink: "https://rajbanshianish677-bit.github.io/tic-tac-game/",
+    githubLink: gh("tic-tac-game"),
+  },
+  {
+    name: "Flowers",
+    imgSrc: "/projects/flowers.svg",
+    description:
+      "A premium interactive generative flower gallery hand-coded from SVG paths, gradients, and filters.",
+    about:
+      "An interactive generative flower gallery built entirely from SVG paths, gradients, and filters — no images, no frameworks, no external requests.",
+    features: [
+      "Generative flowers drawn with SVG geometry.",
+      "No images, frameworks, or external requests.",
+      "Live at GitHub Pages.",
+    ],
+    techStack: [projectTech.html, projectTech.css, projectTech.javascript],
+    liveLink: "https://rajbanshianish677-bit.github.io/flowers/",
+    githubLink: gh("flowers"),
   },
 ];

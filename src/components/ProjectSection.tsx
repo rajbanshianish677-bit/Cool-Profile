@@ -7,7 +7,7 @@ import { FadeIn } from "./helpers/FadeIn";
 const ProjectSection = () => {
   const pinnedProject = projects.find((p) => p.pinned);
   const otherProjects = projects.filter((p) => p.name !== pinnedProject?.name);
-  const sortedOthers = [...otherProjects].reverse(); // newest first
+  const sortedOthers = otherProjects; // array order = usefulness priority
   const recentProjects = sortedOthers.slice(0, 3);
   const displayProjects = pinnedProject
     ? [pinnedProject, ...recentProjects]
