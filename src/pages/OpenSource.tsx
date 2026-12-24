@@ -2,7 +2,7 @@ import { openSourceProjects } from "@/data/opensource";
 import OpenSourceCard from "@/components/OpenSourceCard";
 import { FadeIn } from "@/components/helpers/FadeIn";
 import { ChevronLeft } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 
 import {
   OpenSourceComingSoonCard,
@@ -10,18 +10,21 @@ import {
 } from "@/components/OpenSourceComingSoonCard";
 
 const OpenSource = () => {
-  const navigate = useNavigate();
   const isEven = openSourceProjects.length % 2 === 0;
 
   return (
-    <main className="mx-auto flex w-full max-w-[820px] flex-col space-y-6 px-5 pb-12 pt-28">
+    <main
+      id="main-content"
+      className="mx-auto flex w-full max-w-[820px] flex-col space-y-6 px-5 pb-12 pt-28"
+    >
       <FadeIn yOffset={10} duration={0.4}>
-        <button
-          onClick={() => navigate("/")}
-          className="nav-link -ml-3 flex w-fit cursor-pointer items-center gap-2"
+        <Link
+          to="/"
+          className="nav-link -ml-3 flex min-h-11 w-fit items-center gap-2 sm:min-h-0"
         >
-          <ChevronLeft size={16} strokeWidth={2.25} /> Back to Home
-        </button>
+          <ChevronLeft size={16} strokeWidth={2.25} aria-hidden="true" /> Back
+          to Home
+        </Link>
       </FadeIn>
 
       <FadeIn
@@ -30,12 +33,11 @@ const OpenSource = () => {
         duration={0.5}
         className="flex flex-col gap-2"
       >
-        <h1 className="text-[26px] font-normal tracking-tight">
+        <h1 className="text-[clamp(1.625rem,3vw,2rem)] font-normal tracking-tight text-balance">
           Open Source Contributions
         </h1>
-        <p className="text-sm text-muted-foreground">
-          These are my some open source contributions in projects and
-          communities.
+        <p className="max-w-[65ch] text-base text-muted-foreground">
+          Open source contributions across projects and communities.
         </p>
       </FadeIn>
 
