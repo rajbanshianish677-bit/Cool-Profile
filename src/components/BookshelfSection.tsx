@@ -61,7 +61,7 @@ const BookshelfSection = () => (
         Click a book to view details.
       </p>
     </div>
-    <Bookshelf books={books} height={260} />
+    <Bookshelf books={books} height={260} defaultValue={books[4].id} />
   </section>
 );
 
