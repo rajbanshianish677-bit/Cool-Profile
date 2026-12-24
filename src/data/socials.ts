@@ -25,6 +25,11 @@ export const socials: SocialLink[] = [
     href: "https://www.instagram.com/anish_rajbanshi7/",
   },
   {
+    name: "WhatsApp",
+    icon: "/social/whatsapp.svg",
+    href: "https://wa.me/anish.rajbansi.07",
+  },
+  {
     name: "Gmail",
     icon: "/social/gmail.svg",
     href: "mailto:rajbanshianish677@gmail.com",
