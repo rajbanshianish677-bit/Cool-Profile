@@ -47,7 +47,7 @@ const App = () => {
     return (
       <div className="min-h-screen text-foreground flex flex-col relative">
         <div className="relative z-10 flex flex-col flex-1">
-          <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
+          <main className="mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
             <Hero />
             <PrerenderSlot
               id="skills"
@@ -131,7 +131,7 @@ const App = () => {
   return (
     <div className="min-h-screen text-foreground flex flex-col relative">
       <div className="relative z-10 flex flex-col flex-1">
-        <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
+        <main className="mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
           <Hero />
           <PrerenderSlot
             id="skills"

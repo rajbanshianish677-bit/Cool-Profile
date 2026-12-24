@@ -7,7 +7,7 @@ export interface TechItem {
 export const skills: TechItem[] = [
   { name: "Python", icon: "/tech/python.svg" },
   { name: "Linux", icon: "/tech/linux.svg" },
-  { name: "JavaScript", icon: "/tech/javascript.svg" },
+  { name: "PHP", icon: "/tech/php.svg" },
   { name: "MySQL", icon: "/tech/mysql.svg" },
   { name: "Networking" },
   { name: "Cybersecurity" },
@@ -44,7 +44,7 @@ const programmingSkills: TechItem[] = [
   { name: "HTML", icon: "/tech/html5.svg" },
   { name: "CSS", icon: "/tech/css3.svg" },
   { name: "JavaScript", icon: "/tech/javascript.svg" },
-  { name: "PHP" },
+  { name: "PHP", icon: "/tech/php.svg" },
 ];
 
 const dataSkills: TechItem[] = [
@@ -92,7 +92,7 @@ export const projectTech = {
   javascript: { name: "JavaScript", icon: "/tech/javascript.svg" },
   html: { name: "HTML", icon: "/tech/html5.svg" },
   css: { name: "CSS", icon: "/tech/css3.svg" },
-  php: { name: "PHP" },
+  php: { name: "PHP", icon: "/tech/php.svg" },
   cpp: { name: "C++" },
   mysql: { name: "MySQL", icon: "/tech/mysql.svg" },
   linux: { name: "Linux", icon: "/tech/linux.svg" },

@@ -8,10 +8,10 @@ import { Link } from "react-router";
 const Hero = () => {
   return (
     <section
-      className="flex flex-col justify-center pt-[144px] pb-2 sm:pt-[160px]"
+      className="flex min-h-[100svh] flex-col justify-center pt-20 pb-8"
       id="home"
     >
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-5 sm:space-y-6">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
