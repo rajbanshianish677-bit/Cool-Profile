@@ -1,4 +1,4 @@
-import { BookText, ChevronRight } from "lucide-react";
+import { BookText, ChevronRight, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
@@ -44,11 +44,33 @@ const Hero = () => {
               className="block h-30 w-30 shrink-0 object-cover object-center sm:h-36 sm:w-36"
             />
           </div>
-          <div className="flex flex-col justify-center gap-3">
-            <h1 className="text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
+          <div className="flex flex-col justify-center gap-2">
+            <h1 className="text-[26px] font-medium leading-tight tracking-tight text-foreground sm:text-[28px]">
               Anish Rajbanshi
             </h1>
-            <div className="flex items-center gap-3 sm:gap-4">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                Kathmandu, Nepal
+                <svg
+                  viewBox="0 0 726 885"
+                  className="inline-block h-4 w-auto shrink-0"
+                  aria-label="Nepal flag"
+                  role="img"
+                >
+                  <path fill="#003893" d="M0 0h726v885H0z" opacity="0" />
+                  <path fill="#003893" d="M15 24v837h641L279 441h427L15 24z" />
+                  <path fill="#DC143C" d="M42 74v760h551L218 414h423L42 74z" />
+                  <path
+                    fill="#fff"
+                    d="M214 299c0 54-43 97-97 97s-97-43-97-97c0 68 43 125 97 125s97-57 97-125z"
+                    transform="translate(86 -10) scale(0.9)"
+                  />
+                  <circle cx="192" cy="618" r="76" fill="#fff" />
+                </svg>
+              </span>
+            </p>
+            <div className="flex items-center gap-3 pt-1 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
                 <a
                   key={name}
