@@ -1,4 +1,4 @@
-import { BookText, ChevronRight, MapPin } from "lucide-react";
+import { BookText, ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
@@ -28,7 +28,7 @@ const Hero = () => {
 
   return (
     <section
-      className="flex min-h-[100svh] flex-col justify-center pt-20 pb-8"
+      className="relative flex min-h-[100svh] flex-col justify-center pt-20 pb-16"
       id="home"
     >
       <div className="space-y-5 sm:space-y-6">
@@ -124,6 +124,17 @@ const Hero = () => {
           </div>
         </div>
       </div>
+
+      <a
+        href="#skills"
+        aria-label="Scroll down"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground/70 transition-colors hover:text-foreground"
+      >
+        <ChevronDown
+          className="size-5 motion-safe:animate-bounce"
+          aria-hidden="true"
+        />
+      </a>
     </section>
   );
 };
