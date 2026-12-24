@@ -6,8 +6,7 @@ const ContactSection = () => {
   const { resolvedTheme } = useTheme();
 
   return (
-    <section id="contact" className="w-full space-y-6">
-      <p className="section-title">Contact</p>
+    <section id="contact" className="w-full">
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col justify-center gap-4">
           <h2 className="text-[28px] font-normal tracking-tight sm:text-[32px]">
