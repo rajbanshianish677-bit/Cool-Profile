@@ -13,6 +13,13 @@ type TechIconProps = {
 };
 
 const TechIcon = ({ item, className, showTooltip = false }: TechIconProps) => {
+  if (!item.icon) {
+    return (
+      <span className="text-xs font-medium text-muted-foreground">
+        {item.name}
+      </span>
+    );
+  }
   const icon = (
     <span className="relative inline-flex shrink-0 cursor-default">
       <img
