@@ -1,4 +1,4 @@
-import { projects } from "@/data/projects";
+import { DEFAULT_PROJECT_IMAGE, projects } from "@/data/projects";
 import { ChevronLeft } from "lucide-react";
 import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
@@ -70,11 +70,15 @@ const ProjectDetail = () => {
         <FadeIn delay={0.2}>
           <img
             className="aspect-video w-full rounded-[14px] border border-foreground/10 object-cover"
-            src={project.imgSrc}
+            src={project.imgSrc || DEFAULT_PROJECT_IMAGE}
             alt={project.name}
             width={640}
             height={360}
             loading="lazy"
+            onError={(e) => {
+              if (e.currentTarget.src.endsWith(DEFAULT_PROJECT_IMAGE)) return;
+              e.currentTarget.src = DEFAULT_PROJECT_IMAGE;
+            }}
           />
         </FadeIn>
         <FadeIn delay={0.25}>

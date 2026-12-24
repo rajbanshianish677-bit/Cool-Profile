@@ -1,9 +1,11 @@
 import { projectTech } from "@/data/tech";
 import type { TechItem } from "@/data/tech";
 
+export const DEFAULT_PROJECT_IMAGE = "/projects/default.svg";
+
 export interface Project {
   name: string;
-  imgSrc: string;
+  imgSrc?: string;
   description: string;
   techStack: TechItem[];
   liveLink: string;

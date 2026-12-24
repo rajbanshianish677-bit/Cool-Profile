@@ -1,7 +1,7 @@
 import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
 import TechIcon from "./helpers/TechIcon";
-import type { Project } from "@/data/projects";
+import { DEFAULT_PROJECT_IMAGE, type Project } from "@/data/projects";
 import { Link } from "react-router";
 import { Pin } from "lucide-react";
 import { slugify } from "@/lib/slug";
@@ -30,11 +30,15 @@ const ProjectCard = ({
         {pinned && <span className="thumb-pill">Featured</span>}
         {!pinned && isNew && <span className="thumb-pill">New</span>}
         <img
-          src={imgSrc}
+          src={imgSrc || DEFAULT_PROJECT_IMAGE}
           alt={name}
           width={640}
           height={360}
           loading="lazy"
+          onError={(e) => {
+            if (e.currentTarget.src.endsWith(DEFAULT_PROJECT_IMAGE)) return;
+            e.currentTarget.src = DEFAULT_PROJECT_IMAGE;
+          }}
           className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>

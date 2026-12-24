@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#2d1421"/><circle cx="320" cy="165" r="72" fill="none" stroke="#ff8aa0" stroke-width="6"/><text x="320" y="182" text-anchor="middle" font-family="sans-serif" font-size="52" font-weight="700" fill="#ff8aa0">CC</text><text x="320" y="290" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#eef1f6">caser-cipher</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#19181b"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0" stop-color="#e4e4e7" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#e4e4e7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <rect x="260" y="98" width="120" height="120" rx="28" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16"/>
+  <circle cx="320" cy="158" r="32" stroke="#e4e4e7" stroke-width="2.2" stroke-dasharray="6 6"/>
+  <circle cx="320" cy="158" r="18" stroke="#e4e4e7" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="320" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600" fill="#f4f4f5">A→D</text>
+  <text x="320" y="264" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" letter-spacing="-0.02em" fill="#f4f4f5">Caesar Cipher</text>
+  <text x="320" y="290" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#a1a1aa">Python · CLI · Browser · API</text>
+</svg>

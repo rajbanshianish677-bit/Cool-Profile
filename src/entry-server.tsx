@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import AppShell from "./AppShell.tsx";
 import { blogs } from "./data/blog.ts";
 import { openSourceProjects } from "./data/opensource.ts";
-import { projects } from "./data/projects.ts";
+import { DEFAULT_PROJECT_IMAGE, projects } from "./data/projects.ts";
 import { socials } from "./data/socials.ts";
 import { skillRows } from "./data/tech.ts";
 import { slugify } from "./lib/slug.ts";
@@ -239,7 +239,7 @@ export const routeMeta: Record<string, RouteMeta> = {
               description: project.about,
               url,
               codeRepository: project.githubLink,
-              image: `${SITE}${project.imgSrc}`,
+              image: `${SITE}${project.imgSrc || DEFAULT_PROJECT_IMAGE}`,
               programmingLanguage: project.techStack.map((t) => t.name),
               author: { "@id": PERSON_ID },
             },
