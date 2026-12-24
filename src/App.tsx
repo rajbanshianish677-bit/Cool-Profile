@@ -37,7 +37,10 @@ if (serverOnly) {
 }
 
 const skeleton = (height: string) => (
-  <div className={`${height} rounded-xl bg-muted/10`} />
+  <div
+    aria-busy="true"
+    className={`${height} rounded-(--r-card) border border-foreground/10 bg-foreground/[0.04] motion-safe:animate-pulse`}
+  />
 );
 
 const offscreen = "content-visibility-auto contain-intrinsic-480";

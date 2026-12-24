@@ -29,7 +29,7 @@ export function PrerenderSlot({
   id,
   className,
   children,
-  fade = true,
+  fade = false,
   placeholder = null,
   loader,
 }: PrerenderSlotProps) {
@@ -58,7 +58,7 @@ export function PrerenderSlot({
           io.disconnect();
         }
       },
-      { rootMargin: "-120px 0px" },
+      { rootMargin: "450px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
