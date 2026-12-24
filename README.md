@@ -5,34 +5,19 @@
   Portfolio
 </h1>
 
-> Portfolio built with React, Vite, and TypeScript, with pages for projects, open source work, blog posts, and contact details.
+> Portfolio of Anish Rajbanshi, Cybersecurity & Networking student at Lincoln International College, Nepal. Built with React, Vite, and TypeScript, with pages for projects and contact details.
 
-**Live at:** [sameer-khan.xyz](https://sameer-khan.xyz)
+**Live at:** [anishrajbanshi.com.np](https://anishrajbanshi.com.np)
 
 </div>
 
 ---
 
-![Portfolio screenshot 1](public/images/overview/overview1.png)
-
-<details>
-<summary>More screenshots</summary>
-
-![Portfolio screenshot 2](public/images/overview/overview2.png)
-![Portfolio screenshot 3](public/images/overview/overview3.png)
-![Portfolio screenshot 4](public/images/overview/overview4.png)
-![Portfolio screenshot 5](public/images/overview/overview5.png)
-![Portfolio screenshot 6](public/images/overview/overview6.png)
-![Portfolio screenshot 7](public/images/overview/overview7.png)
-
-</details>
-
 ## Features
 
 - **Navbar:** Floating frosted-glass bar with dashed borders and a pill-shaped menu on mobile. The name is set in Amsterdam Handwriting.
 - **GitHub activity:** Contribution graph for the last year and up to six repositories
-- **Content pages:** List and detail pages for projects, open source work, and blog posts.
-- **Markdown blog:** Posts are written in Markdown, with GitHub Flavored Markdown support.
+- **Content pages:** List and detail pages for projects and contact details.
 - **Themes:** System, light, and dark modes.
 - **Motion:** Fade-in sections and smooth scrolling.
 
@@ -66,7 +51,7 @@ The token stays on the server. Successful responses are cached for one hour on V
 ### Installation
 
 ```bash
-git clone https://github.com/voidd-sam/portfolio-obsidian.git
+git clone https://github.com/rajbanshianish677-bit/portfolio-obsidian.git
 cd Portfolio-obsidian
 bun install
 ```
@@ -85,19 +70,13 @@ GITHUB_TOKEN=your_github_personal_access_token
 
 ### Running the Application
 
-Start the frontend:
+Start the frontend and the API together:
 
 ```bash
 bun run dev
 ```
 
-In a second terminal, start the API:
-
-```bash
-bun run dev:api
-```
-
-Open `http://localhost:5173`. Vite forwards `/api` requests to port 3000. Without the API server, GitHub activity does not load.
+This runs the Vite dev server and the local API server in parallel. Vite forwards `/api` requests to port 3000. Without the API server, GitHub activity does not load. To run only the API: `bun run dev:api`.
 
 ### Scripts
 
