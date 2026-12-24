@@ -43,10 +43,14 @@ const App = () => {
         <div className="relative z-10 flex flex-col flex-1">
           <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
             <Hero />
-            <PrerenderSlot id="stats" className={offscreen} loader={loadStats}>
+            <PrerenderSlot
+              id="skills"
+              className={offscreen}
+              loader={loadSkills}
+            >
               <Suspense fallback={skeleton("h-40")}>
                 <FadeIn>
-                  <ServerStats />
+                  <ServerSkills />
                 </FadeIn>
               </Suspense>
             </PrerenderSlot>
@@ -61,14 +65,10 @@ const App = () => {
                 </FadeIn>
               </Suspense>
             </PrerenderSlot>
-            <PrerenderSlot
-              id="skills"
-              className={offscreen}
-              loader={loadSkills}
-            >
+            <PrerenderSlot id="stats" className={offscreen} loader={loadStats}>
               <Suspense fallback={skeleton("h-40")}>
                 <FadeIn>
-                  <ServerSkills />
+                  <ServerStats />
                 </FadeIn>
               </Suspense>
             </PrerenderSlot>
@@ -106,9 +106,9 @@ const App = () => {
         <main className="pt-5 mx-auto flex w-full max-w-[770px] flex-col gap-16 px-5 pb-20 overflow-hidden">
           <Hero />
           <PrerenderSlot
-            id="stats"
+            id="skills"
             className={offscreen}
-            loader={loadStats}
+            loader={loadSkills}
             placeholder={skeleton("h-40")}
           />
           <PrerenderSlot
@@ -118,9 +118,9 @@ const App = () => {
             placeholder={skeleton("h-40")}
           />
           <PrerenderSlot
-            id="skills"
+            id="stats"
             className={offscreen}
-            loader={loadSkills}
+            loader={loadStats}
             placeholder={skeleton("h-40")}
           />
           <PrerenderSlot
