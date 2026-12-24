@@ -343,6 +343,43 @@
   }
 }
 
+@keyframes hero-bubble-cycle {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  36% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+  }
+  56% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}
+
+.hero-bubble {
+  animation: hero-bubble-cycle 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubble {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Fallback for browsers without View Transitions API */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {

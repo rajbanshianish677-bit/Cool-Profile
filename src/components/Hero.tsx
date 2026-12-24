@@ -99,11 +99,10 @@ const Hero = () => {
                   {skill.name}
                 </span>
               ))}
-            </span>{" "}
-            Open to internships and collaborations, based in Kathmandu, Nepal.
+            </span>
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-10 sm:pt-9">
             <Link to="/contact" className="btn-primary">
               Get in Touch
               <ChevronRight
@@ -112,15 +111,30 @@ const Hero = () => {
                 strokeWidth={2.25}
               />
             </Link>
-            <a
-              href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-glass"
-            >
-              Resume
-              <BookText size={15} />
-            </a>
+            <div className="relative inline-flex">
+              <span className="hero-bubble pointer-events-none absolute right-0 bottom-full z-10 mb-3 whitespace-nowrap rounded-full border border-foreground/15 bg-popover/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur-md sm:right-auto sm:left-1/2 sm:-translate-x-1/2">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                  />
+                  Open to internships &amp; learning opportunities
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-8 -bottom-1 h-2 w-2 rotate-45 border-r border-b border-foreground/15 bg-popover/95 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
+                />
+              </span>
+              <a
+                href="https://drive.google.com/file/d/1gyUcGHVT9PLOx939w_IJ2ShPmy-aRtPo/view?usp=drivesdk"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-glass"
+              >
+                Resume
+                <BookText size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
