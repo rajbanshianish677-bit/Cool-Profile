@@ -4,6 +4,7 @@ import { ThemeProvider } from "./providers/theme-provider.tsx";
 import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
+import ExternalLinkGuard from "./components/ExternalLinkGuard.tsx";
 import App from "./App.tsx";
 
 const SiteBackground = lazy(() => import("./components/SiteBackground.tsx"));
@@ -44,6 +45,7 @@ const AppShell = () => {
         )}
         <Navbar />
         <ScrollToTop />
+        <ExternalLinkGuard />
         <div className="flex-1">
           <Suspense fallback={null}>
             <Routes>
