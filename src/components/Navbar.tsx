@@ -2,7 +2,7 @@ import { Menu, Moon, Sun, TvMinimal, X } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const navItems = [{ href: "/projects", label: "Projects" }];
@@ -53,17 +53,45 @@ const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const currentTheme = theme ?? "system";
   const [isOpen, setIsOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
+
+  // Hide the pill when scrolling down, bring it back on scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY && y > 120) {
+        setHidden(true);
+        setIsOpen(false);
+      } else if (y < lastY) {
+        setHidden(false);
+      }
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       {/* Main Navbar */}
       <motion.nav
-        initial={reduceMotion ? false : { y: -40 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3"
+        initial={reduceMotion ? false : { y: -40, scale: 0.85, opacity: 0 }}
+        animate={
+          hidden
+            ? { y: -96, scale: 0.8, opacity: 0 }
+            : { y: 0, scale: 1, opacity: 1 }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0.15 }
+            : { type: "spring", stiffness: 400, damping: 32, mass: 0.9 }
+        }
+        className={`nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3 ${
+          hidden ? "pointer-events-none" : ""
+        }`}
       >
         <div className="flex h-10 w-full items-center justify-between gap-4 px-2 md:w-auto md:justify-start">
           {/* Logo */}
