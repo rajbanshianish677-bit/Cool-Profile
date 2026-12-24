@@ -2,16 +2,15 @@ import { BookText, ChevronRight, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
-import { socials } from "@/data/socials";
-import SocialIcon from "./helpers/SocialIcon";
 import { Link } from "react-router";
 
-const heroRoles = [
-  "Cybersecurity",
-  "Networking",
-  "Linux",
-  "Ethical Hacking",
-  "Cyber Defense",
+const heroRoles: { lead: string; suffix?: string }[] = [
+  { lead: "Cybersecurity", suffix: "Student" },
+  { lead: "Networking", suffix: "Student" },
+  { lead: "Security Researcher" },
+  { lead: "Linux", suffix: "Student" },
+  { lead: "Ethical Hacking", suffix: "Student" },
+  { lead: "Cyber Defense", suffix: "Student" },
 ];
 
 const Hero = () => {
@@ -70,33 +69,22 @@ const Hero = () => {
                 </svg>
               </span>
             </p>
-            <div className="flex items-center gap-3 pt-1 sm:gap-4">
-              {socials.map(({ name, icon, darkIcon, href }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-opacity duration-180 hover:opacity-75"
-                >
-                  <SocialIcon
-                    icon={icon}
-                    darkIcon={darkIcon}
-                    alt={name}
-                    className="h-6 w-6 sm:h-7 sm:w-7"
-                  />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
         <div className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
             <span key={roleIndex} className="hero-word-animate inline-block">
-              {heroRoles[roleIndex]}
-            </span>{" "}
-            <span className="font-light text-muted-foreground">Student</span>
+              {heroRoles[roleIndex].lead}
+              {heroRoles[roleIndex].suffix ? (
+                <>
+                  {" "}
+                  <span className="font-light text-muted-foreground">
+                    {heroRoles[roleIndex].suffix}
+                  </span>
+                </>
+              ) : null}
+            </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             "Curiosity drives learning." I build networks, Linux labs, and
