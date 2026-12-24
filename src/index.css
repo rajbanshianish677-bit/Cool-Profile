@@ -322,6 +322,27 @@
   }
 }
 
+@keyframes hero-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-word-animate {
+  animation: hero-word-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-animate {
+    animation: none;
+  }
+}
+
 /* Fallback for browsers without View Transitions API */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {

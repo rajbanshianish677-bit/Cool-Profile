@@ -1,11 +1,32 @@
 import { BookText, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
 import { Link } from "react-router";
 
+const heroRoles = [
+  "Cybersecurity",
+  "Networking",
+  "Linux",
+  "Ethical Hacking",
+  "Cyber Defense",
+];
+
 const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setRoleIndex((current) => (current + 1) % heroRoles.length);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section
       className="flex min-h-[100svh] flex-col justify-center pt-20 pb-8"
@@ -50,7 +71,10 @@ const Hero = () => {
 
         <div className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
-            Cybersecurity &amp; Networking Student
+            <span key={roleIndex} className="hero-word-animate inline-block">
+              {heroRoles[roleIndex]}
+            </span>{" "}
+            <span className="font-light text-muted-foreground">Student</span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             "Curiosity drives learning." I build networks, Linux labs, and
