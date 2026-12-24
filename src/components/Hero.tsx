@@ -84,7 +84,7 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link to="/contact" className="btn-glass">
+            <Link to="/contact" className="btn-primary">
               Get in Touch
               <ChevronRight
                 className="nudge-right"

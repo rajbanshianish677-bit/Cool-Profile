@@ -23,25 +23,25 @@
   --glass-bg-subtle: rgba(0, 0, 0, 0.06);
   --glass-bg-control: rgba(255, 255, 255, 0.8);
 
-  /* SUBTLE BORDERS: Slightly stronger but not thick */
-  --glass-border: rgba(0, 0, 0, 0.12); /* was 0.1 - subtle increase */
-  --glass-border-hover: rgba(0, 0, 0, 0.25); /* was 0.22 */
-  --glass-border-subtle: rgba(0, 0, 0, 0.08); /* was 0.07 */
+  /* SUBTLE BORDERS: light mode border token #CBD5E1 */
+  --glass-border: #cbd5e1;
+  --glass-border-hover: #94a3b8;
+  --glass-border-subtle: #cbd5e1;
 
   --glass-highlight: rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 
-  --edge-top: rgba(0, 0, 0, 0.2); /* was 0.18 */
-  --edge-mid: rgba(0, 0, 0, 0.04); /* was 0.03 */
-  --edge-bot: rgba(0, 0, 0, 0.1); /* was 0.08 */
+  --edge-top: #cbd5e1;
+  --edge-mid: #cbd5e1;
+  --edge-bot: #cbd5e1;
 
   --card-glass: rgba(255, 255, 255, 0.9);
   --card-glass-hover: #ffffff;
   --nav-bg: rgba(255, 255, 255, 0.75);
 
-  --btn-primary-bg: #111111;
+  --btn-primary-bg: #111827;
   --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #2a2a2a;
+  --btn-primary-hover: #1f2937;
   --ring-inner: rgba(0, 0, 0, 0.25);
   --avatar-bg: #ffffff;
   /* GitHub contribution frost — light mode */
@@ -212,6 +212,21 @@
     background: var(--glass-bg-strong);
   }
 
+  /* Light mode secondary button: white fill, dark text, #CBD5E1 border */
+  :root:not(.dark) .btn-glass {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+  :root:not(.dark) .btn-glass::before {
+    display: none;
+  }
+  :root:not(.dark) .btn-glass:hover {
+    background: #f9fafb;
+    border-color: #94a3b8;
+  }
+
   /* ---- Glass chip (Technologies at the bottom): ONLY size and text ---- */
   .chip-glass {
     display: inline-flex;
@@ -274,8 +289,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 16px;
-    font-size: 12px;
+    padding: 12px 20px;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1;
     border-radius: var(--r-control);
