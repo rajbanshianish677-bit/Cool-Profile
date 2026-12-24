@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Routes } from "react-router";
-import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "./providers/theme-provider.tsx";
 import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
@@ -17,12 +16,6 @@ const OpenSource = lazy(() => import("./pages/OpenSource.tsx"));
 const OpenSourceDetail = lazy(() => import("./pages/OpenSourceDetail.tsx"));
 
 const AppShell = () => {
-  // Render Analytics only outside local preview (its script is served by Vercel).
-  const [isLocal, setIsLocal] = useState(true);
-  useEffect(() => {
-    setIsLocal(["localhost", "127.0.0.1"].includes(window.location.hostname));
-  }, []);
-
   // Decorative canvas rain mounts after the first idle period, off the critical path.
   const [showBg, setShowBg] = useState(false);
   useEffect(() => {
@@ -61,7 +54,6 @@ const AppShell = () => {
           </Suspense>
         </div>
         <Footer />
-        {!isLocal && <Analytics />}
       </div>
     </ThemeProvider>
   );

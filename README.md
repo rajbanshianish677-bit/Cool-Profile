@@ -30,7 +30,7 @@
 | Animation           | Motion, Lenis                                                      |
 | Routing             | React Router                                                       |
 | Content             | react-markdown, remark-gfm                                         |
-| Backend and hosting | Vercel Functions on the Bun runtime, Vercel                        |
+| Backend and hosting | Cloudflare Pages Functions (Bun locally), Cloudflare Pages         |
 | Toolchain           | Bun (package manager, runtime, `bun check`, `bun lint`, `bun fmt`) |
 
 ## How GitHub Data Is Loaded
@@ -40,7 +40,7 @@ The browser requests `/api/github?username=<name>`. The function in `api/github.
 1. Contribution data from [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de).
 2. Repository data from the GitHub REST API, using `GITHUB_TOKEN` if it is set.
 
-The token stays on the server. Successful responses are cached for one hour on Vercel to reduce upstream requests.
+The token stays on the server. Successful responses send shared-cache headers for one hour to reduce upstream requests.
 
 ## Prerendering
 
@@ -97,8 +97,9 @@ This runs the Vite dev server and the local API server in parallel. Vite forward
 ## Project Structure
 
 ```
-├── api/                 # Serverless function for GitHub data
-├── public/              # Images, fonts, icons, resume PDFs
+├── api/                 # GitHub data handler (Vercel + shared logic)
+├── functions/           # Cloudflare Pages Function for /api/github
+├── public/              # Images, fonts, icons, resume PDFs, _headers
 ├── src/
 │   ├── components/      # UI components
 │   ├── data/            # Projects, blog posts, tech, social links
@@ -114,10 +115,15 @@ This runs the Vite dev server and the local API server in parallel. Vite forward
 
 ## Deployment
 
+Cloudflare Pages:
+
 1. Push the code to GitHub.
-2. Import the repository into Vercel, which detects Vite automatically.
-3. Optionally, add `GITHUB_TOKEN` in the project's environment variables.
-4. Deploy. Vercel builds the frontend and the function in `api/`.
+2. Create a Pages project connected to the repository.
+3. Set build command `bun run build` and output directory `dist`.
+4. Optionally, add `GITHUB_TOKEN` as an environment variable for the Pages Function.
+5. Deploy. `functions/api/github.ts` serves `/api/github`, and `public/_headers` sets cache headers for assets and media.
+
+Alternatively, build locally and run `bunx wrangler pages deploy dist`.
 
 ---
 
