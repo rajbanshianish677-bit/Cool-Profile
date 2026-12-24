@@ -54,6 +54,7 @@ const ProjectCard = ({
             item={tech}
             className="h-5 w-5"
             showTooltip
+            showLabel
           />
         ))}
       </div>

@@ -10,15 +10,21 @@ type TechIconProps = {
   item: TechItem;
   className?: string;
   showTooltip?: boolean;
+  showLabel?: boolean;
 };
 
-const TechIcon = ({ item, className, showTooltip = false }: TechIconProps) => {
+const TechIcon = ({
+  item,
+  className,
+  showTooltip = false,
+  showLabel = false,
+}: TechIconProps) => {
   if (!item.icon) {
-    return (
+    return showLabel ? (
       <span className="text-xs font-medium text-muted-foreground">
         {item.name}
       </span>
-    );
+    ) : null;
   }
   const icon = (
     <span className="relative inline-flex shrink-0 cursor-default">
