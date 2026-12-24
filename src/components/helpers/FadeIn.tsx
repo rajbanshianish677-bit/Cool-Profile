@@ -43,7 +43,7 @@ export function FadeIn({
       return;
     }
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    if (rect.top < window.innerHeight) return;
     setShown(false);
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -52,7 +52,7 @@ export function FadeIn({
           io.disconnect();
         }
       },
-      { rootMargin: "-40px 0px" },
+      { rootMargin: "0px" },
     );
     io.observe(el);
     return () => io.disconnect();
