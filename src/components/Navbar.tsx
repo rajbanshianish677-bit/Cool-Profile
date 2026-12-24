@@ -6,11 +6,8 @@ import { prefetchRoute } from "@/lib/prefetch";
 
 const navItems = [
   { href: "/#home", label: "Home" },
-  { href: "/#stats", label: "GitHub" },
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },
-  { href: "/#bookshelf", label: "Bookshelf" },
-  { href: "/#quotes", label: "Quotes" },
   { href: "/contact", label: "Contact" },
 ];
 

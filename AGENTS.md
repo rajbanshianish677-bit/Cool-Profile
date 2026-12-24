@@ -7,6 +7,7 @@ These rules are mandatory. If a task conflicts with one, stop and ask.
 Bun 1.5+, React 19, Vite 8, Tailwind CSS v4, TypeScript, deployed to Cloudflare Pages with prerendered HTML and a Cloudflare Pages Function for `/api/github`.
 
 Existing approved packages (from `package.json`):
+
 - **Core / routing:** `react`, `react-dom`, `react-router`
 - **Styling / UI:** `tailwindcss`, `@tailwindcss/vite`, `@tailwindcss/typography`, `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, `react-icons`
 - **Motion / theme / fonts / markdown:** `motion`, `next-themes`, `@fontsource/lora`, `react-markdown`, `remark-gfm`
@@ -16,15 +17,15 @@ Any new dependency needs approval first. Say what it does and why the existing p
 
 ## Use built-ins and existing tooling
 
-| Need | Use | Do not add |
-| --- | --- | --- |
-| Local API server | `Bun.serve` (`server.ts`, port 3000) | Express, Hono, Fastify |
-| Production API | Cloudflare Pages Function (`functions/api/github.ts` → `api/github.ts`) | Node server frameworks |
-| Build / dev / SSR bundle | Vite (`vite.config.ts`, `bunx --bun vite build`) | webpack, esbuild, Rollup configs |
-| Types, format, lint | `bun check`, `bun fmt`, `bun lint` (`bunfig.toml`) | `tsc`, Prettier, ESLint |
-| Tests | `bun test` (no test files exist yet) | Jest, Vitest |
-| Env, files | `.env` (`Bun.env` / Pages `env`), `Bun.file` | `dotenv` |
-| HTTP client | `fetch` | `axios` |
+| Need                     | Use                                                                     | Do not add                       |
+| ------------------------ | ----------------------------------------------------------------------- | -------------------------------- |
+| Local API server         | `Bun.serve` (`server.ts`, port 3000)                                    | Express, Hono, Fastify           |
+| Production API           | Cloudflare Pages Function (`functions/api/github.ts` → `api/github.ts`) | Node server frameworks           |
+| Build / dev / SSR bundle | Vite (`vite.config.ts`, `bunx --bun vite build`)                        | webpack, esbuild, Rollup configs |
+| Types, format, lint      | `bun check`, `bun fmt`, `bun lint` (`bunfig.toml`)                      | `tsc`, Prettier, ESLint          |
+| Tests                    | `bun test` (no test files exist yet)                                    | Jest, Vitest                     |
+| Env, files               | `.env` (`Bun.env` / Pages `env`), `Bun.file`                            | `dotenv`                         |
+| HTTP client              | `fetch`                                                                 | `axios`                          |
 
 Use `bun` as the only package manager. Commit `bun.lock`.
 
