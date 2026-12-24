@@ -28,10 +28,10 @@ const Hero = () => {
 
   return (
     <section
-      className="relative flex min-h-[100dvh] flex-col justify-center pt-20 pb-16"
+      className="relative flex min-h-[100dvh] flex-col justify-center pt-20 pb-16 [@media(max-height:460px)]:pt-20 [@media(max-height:460px)]:pb-10"
       id="home"
     >
-      <div className="space-y-5 sm:space-y-6">
+      <div className="space-y-5 sm:space-y-6 [@media(max-height:460px)]:space-y-3">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
@@ -40,15 +40,15 @@ const Hero = () => {
               fetchPriority="high"
               width={176}
               height={176}
-              className="block h-24 w-24 shrink-0 object-cover object-center sm:h-44 sm:w-44"
+              className="block h-24 w-24 shrink-0 object-cover object-center sm:h-44 sm:w-44 [@media(max-height:460px)]:h-20 [@media(max-height:460px)]:w-20"
             />
           </div>
           <div className="flex min-w-0 flex-col justify-center gap-2">
-            <h1 className="flex items-center gap-1.5 text-[clamp(1.375rem,4.5vw,2.6rem)] font-medium leading-tight tracking-tight text-foreground sm:gap-2">
+            <h1 className="text-[clamp(1.2rem,4.5vw,2.6rem)] font-medium leading-tight tracking-tight text-foreground">
               <span>Anish Rajbanshi</span>
               <svg
                 viewBox="0 0 22 22"
-                className="h-5 w-5 shrink-0 translate-y-[1px] sm:h-7 sm:w-7"
+                className="ml-1.5 inline-block h-5 w-5 align-middle -translate-y-[1px] sm:ml-2 sm:h-7 sm:w-7"
                 aria-label="Verified"
                 role="img"
               >
@@ -169,7 +169,7 @@ const Hero = () => {
       <Link
         to="/#skills"
         aria-label="Scroll down"
-        className="absolute bottom-3 left-1/2 -translate-x-1/2 p-3 text-muted-foreground/70 transition-[color,transform] duration-200 hover:translate-y-0.5 hover:text-foreground"
+        className="absolute bottom-3 left-1/2 -translate-x-1/2 p-3 text-muted-foreground/70 transition-[color,transform] duration-200 hover:translate-y-0.5 hover:text-foreground [@media(max-height:460px)]:hidden"
       >
         <ChevronDown className="size-5" aria-hidden="true" />
       </Link>
