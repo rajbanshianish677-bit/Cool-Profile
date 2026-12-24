@@ -11,6 +11,10 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/hero-preview.png" alt="Anish Rajbanshi portfolio hero section" width="100%">
+</p>
+
 ---
 
 ## Features
