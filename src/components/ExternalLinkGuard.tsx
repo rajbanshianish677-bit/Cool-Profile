@@ -29,6 +29,7 @@ const ExternalLinkGuard = () => {
       if (!(target instanceof Element)) return;
       const anchor = target.closest("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
+      if (dialogRef.current?.contains(anchor)) return;
 
       let url: URL;
       try {
@@ -139,7 +140,9 @@ const ExternalLinkGuard = () => {
                   ? "noopener noreferrer"
                   : undefined
               }
-              onClick={() => setPending(null)}
+              onClick={() => {
+                window.setTimeout(() => setPending(null), 0);
+              }}
               className="btn-primary min-h-11 cursor-pointer px-4 py-2 text-sm sm:min-h-0"
             >
               Proceed
