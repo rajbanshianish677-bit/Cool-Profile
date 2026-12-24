@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://anishrajbanshi.com.np/sitemap.xml
+# llms.txt: https://anishrajbanshi.com.np/llms.txt

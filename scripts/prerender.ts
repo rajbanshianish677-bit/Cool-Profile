@@ -172,6 +172,19 @@ writeFileSync(path.join(dist, "robots.txt"), robots);
 
 writeFileSync(path.join(dist, "llms.txt"), buildLlmsTxt());
 
+const expires = new Date();
+expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+const securityTxt = [
+  "Contact: mailto:rajbanshianish677@gmail.com",
+  `Expires: ${expires.toISOString()}`,
+  "Preferred-Languages: en",
+  `Canonical: ${siteUrl}/.well-known/security.txt`,
+  "",
+].join("\n");
+const wellKnownDir = path.join(dist, ".well-known");
+mkdirSync(wellKnownDir, { recursive: true });
+writeFileSync(path.join(wellKnownDir, "security.txt"), securityTxt);
+
 console.log(
-  `Done: ${prerenderRoutes.length} pages, sitemap.xml, robots.txt, llms.txt`,
+  `Done: ${prerenderRoutes.length} pages, sitemap.xml, robots.txt, llms.txt, .well-known/security.txt`,
 );

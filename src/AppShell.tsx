@@ -1,12 +1,46 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Route, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import { ThemeProvider } from "./providers/theme-provider.tsx";
 import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import ExternalLinkGuard from "./components/ExternalLinkGuard.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
+import { projects } from "./data/projects.ts";
+import { slugify } from "./lib/slug.ts";
 import App from "./App.tsx";
+
+const STATIC_TITLES: Record<string, string> = {
+  "/": "Anish Rajbanshi | Cybersecurity & Networking Student",
+  "/projects": "Projects | Anish Rajbanshi",
+  "/contact": "Contact | Anish Rajbanshi",
+  "/blogs": "Blogs | Anish Rajbanshi",
+  "/opensource": "Open Source Contributions | Anish Rajbanshi",
+  "/403": "403 Forbidden | Anish Rajbanshi",
+  "/500": "500 Server Error | Anish Rajbanshi",
+  "/503": "503 Service Unavailable | Anish Rajbanshi",
+};
+
+const RouteTitle = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const known = STATIC_TITLES[pathname];
+    if (known) {
+      document.title = known;
+      return;
+    }
+    if (pathname.startsWith("/projects/")) {
+      const slug = pathname.slice("/projects/".length);
+      const match = projects.find((project) => slugify(project.name) === slug);
+      document.title = match
+        ? `${match.name} | Anish Rajbanshi`
+        : "404 Not Found | Anish Rajbanshi";
+      return;
+    }
+    document.title = "404 Not Found | Anish Rajbanshi";
+  }, [pathname]);
+  return null;
+};
 
 const StatusPage = lazy(() => import("./pages/StatusPage.tsx"));
 
@@ -48,6 +82,7 @@ const AppShell = () => {
         )}
         <Navbar />
         <ScrollToTop />
+        <RouteTitle />
         <ExternalLinkGuard />
         <div className="flex-1">
           <ErrorBoundary>

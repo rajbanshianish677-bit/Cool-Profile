@@ -1,0 +1,17 @@
+{
+  "name": "Anish Rajbanshi — Cybersecurity & Networking Portfolio",
+  "short_name": "Anish Rajbanshi",
+  "description": "Cybersecurity and Networking student at Lincoln International College, Nepal. Projects, labs, IT skills, and contact.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/portfolio.svg?v=6",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
