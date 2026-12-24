@@ -110,7 +110,6 @@
      Frost = --glass-bg, blur = --glass-filter, edge = --glass-border / --edge-*  (see :root) */
   .glass,
   .project-card,
-  .nav-glass,
   .btn-glass,
   .chip-glass {
     position: relative;
@@ -126,7 +125,6 @@
 
   .glass::before,
   .project-card::before,
-  .nav-glass::before,
   .btn-glass::before,
   .chip-glass::before {
     content: "";
@@ -161,10 +159,14 @@
     background: var(--glass-bg-strong);
   }
 
-  /* ---- Navbar: same glass, fully round ---- */
-  .nav-glass {
-    border-radius: 999px;
+  /* Light mode uses solid #cbd5e1 borders without the double ::before edge */
+  :root:not(.dark) .glass::before,
+  :root:not(.dark) .project-card::before,
+  :root:not(.dark) .chip-glass::before {
+    display: none;
   }
+
+  /* ---- Nav link ---- */
   .nav-link {
     padding: 6px 12px;
     border-radius: 999px;
@@ -244,8 +246,8 @@
     border: 1px solid var(--glass-border-subtle);
     border-radius: var(--r-badge);
     color: var(--foreground);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
     transition:
       background 180ms ease,
       border-color 180ms ease;
@@ -299,7 +301,7 @@
     letter-spacing: -0.01em;
     line-height: 1.2;
   }
-  @media (min-width: 601px) {
+  @media (min-width: 640px) {
     .section-title {
       padding-left: 28px;
     }
@@ -307,7 +309,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
