@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import Footer from "./components/Footer.tsx";
-import DataRain from "@/components/ui/data-rain";
+import SiteBackground from "./components/SiteBackground.tsx";
 import { Analytics } from "@vercel/analytics/react";
 
 // Pages are downloaded on demand...
@@ -40,7 +40,7 @@ createRoot(document.getElementById("root")!).render(
         <BrowserRouter>
           <ScrollToTop />
           <div className="flex flex-col min-h-screen text-foreground">
-            <DataRain className="hidden dark:block opacity-70" />
+            <SiteBackground />
             <Navbar />
             <div className="flex-1">
               <Suspense fallback={null}>
