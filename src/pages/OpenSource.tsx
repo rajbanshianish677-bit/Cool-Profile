@@ -42,23 +42,45 @@ const OpenSource = () => {
       </FadeIn>
 
       <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7">
-        {openSourceProjects.map((project, idx) => (
-          <FadeIn key={project.slug} delay={0.15 + idx * 0.05} yOffset={20}>
-            <OpenSourceCard project={project} />
-          </FadeIn>
-        ))}
-        {isEven ? (
-          <FadeIn
-            delay={0.15 + openSourceProjects.length * 0.05}
-            yOffset={20}
-            className="col-span-1 sm:col-span-2"
-          >
-            <OpenSourceComingSoonCardWide />
-          </FadeIn>
+        {openSourceProjects.length === 0 ? (
+          <div className="glass col-span-1 flex flex-col items-start gap-4 p-6 sm:col-span-2">
+            <p className="max-w-[60ch] text-base text-muted-foreground">
+              No public contributions listed yet. Pull requests and issues will
+              appear here as they land.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/projects" className="btn-primary min-h-11 sm:min-h-0">
+                View Projects
+              </Link>
+              <Link to="/contact" className="btn-glass min-h-11 sm:min-h-0">
+                Contact
+              </Link>
+            </div>
+          </div>
         ) : (
-          <FadeIn delay={0.15 + openSourceProjects.length * 0.05} yOffset={20}>
-            <OpenSourceComingSoonCard />
-          </FadeIn>
+          <>
+            {openSourceProjects.map((project, idx) => (
+              <FadeIn key={project.slug} delay={0.15 + idx * 0.05} yOffset={20}>
+                <OpenSourceCard project={project} />
+              </FadeIn>
+            ))}
+            {isEven ? (
+              <FadeIn
+                delay={0.15 + openSourceProjects.length * 0.05}
+                yOffset={20}
+                className="col-span-1 sm:col-span-2"
+              >
+                <OpenSourceComingSoonCardWide />
+              </FadeIn>
+            ) : (
+              <FadeIn
+                delay={0.15 + openSourceProjects.length * 0.05}
+                yOffset={20}
+              >
+                <OpenSourceComingSoonCard />
+              </FadeIn>
+            )}
+          </>
         )}
       </div>
     </main>

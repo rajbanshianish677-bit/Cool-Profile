@@ -35,11 +35,28 @@ const Blog = () => {
         </p>
       </FadeIn>
       <div className="mt-4 flex flex-col gap-4">
-        {blogs.map((blog, idx) => (
-          <FadeIn key={blog.title} delay={0.15 + idx * 0.05} yOffset={20}>
-            <BlogCard {...blog} />
-          </FadeIn>
-        ))}
+        {blogs.length === 0 ? (
+          <div className="glass flex flex-col items-start gap-4 p-6">
+            <p className="max-w-[60ch] text-base text-muted-foreground">
+              Write-ups on cybersecurity labs, networking setups, and project
+              notes will be published here.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/projects" className="btn-primary min-h-11 sm:min-h-0">
+                View Projects
+              </Link>
+              <Link to="/contact" className="btn-glass min-h-11 sm:min-h-0">
+                Contact
+              </Link>
+            </div>
+          </div>
+        ) : (
+          blogs.map((blog, idx) => (
+            <FadeIn key={blog.title} delay={0.15 + idx * 0.05} yOffset={20}>
+              <BlogCard {...blog} />
+            </FadeIn>
+          ))
+        )}
       </div>
     </main>
   );
