@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, TvMinimal, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
@@ -25,70 +25,63 @@ const isActiveLink = (href: string, pathname: string, hash: string) => {
   return hash === `#${section}`;
 };
 
-const themes = [
-  { theme: "system", icon: TvMinimal },
-  { theme: "light", icon: Sun },
-  { theme: "dark", icon: Moon },
-];
-
 const ThemeSwitch = ({
-  value,
-  onChange,
+  animKey,
+  onToggle,
 }: {
-  value: string;
-  onChange: (v: "light" | "dark" | "system") => void;
+  animKey: number;
+  onToggle: () => void;
 }) => (
-  <div
-    role="group"
-    aria-label="Theme"
-    className="flex shrink-0 gap-1 rounded-full border border-foreground/10 bg-foreground/[0.04] p-1"
+  <button
+    type="button"
+    onClick={onToggle}
+    aria-label="Toggle theme"
+    className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04] text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-foreground/20 hover:bg-foreground/[0.1] active:scale-90"
   >
-    {themes.map(({ theme, icon: Icon }) => {
-      const active = value === theme;
-      return (
-        <button
-          key={theme}
-          type="button"
-          onClick={() => onChange(theme as "light" | "dark" | "system")}
-          aria-label={`${theme} theme`}
-          aria-pressed={active}
-          className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors duration-180 hover:text-foreground ${
-            active
-              ? "bg-foreground/10 text-foreground"
-              : "text-muted-foreground"
-          }`}
-        >
-          <Icon className="size-[15px]" aria-hidden="true" />
-        </button>
-      );
-    })}
-  </div>
+    <span
+      key={animKey}
+      className={`relative flex size-[17px] items-center justify-center ${
+        animKey > 0 ? "theme-icon-animate" : ""
+      }`}
+    >
+      <Sun
+        className="absolute size-[17px] scale-100 rotate-0 opacity-100 dark:scale-0 dark:rotate-90 dark:opacity-0"
+        aria-hidden="true"
+      />
+      <Moon
+        className="absolute size-[17px] scale-0 -rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100"
+        aria-hidden="true"
+      />
+    </span>
+  </button>
 );
 
 const Navbar = () => {
   const location = useLocation();
-  const { theme, setTheme } = useTheme();
-  const currentTheme = theme ?? "system";
+  const { resolvedTheme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [iconAnimKey, setIconAnimKey] = useState(0);
   const themeTimer = useRef<number | undefined>(undefined);
   const suppressHideUntil = useRef(0);
 
-  const changeTheme = (value: string) => {
-    if (value === currentTheme) return;
+  const toggleTheme = () => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (!reducedMotion && typeof document.startViewTransition === "function") {
       document.startViewTransition(() => {
         flushSync(() => {
-          setTheme(value);
+          setTheme(nextTheme);
+          setIconAnimKey((k) => k + 1);
         });
       });
       return;
     }
     const root = document.documentElement;
     if (!reducedMotion) {
+      setIconAnimKey((k) => k + 1);
       root.classList.add("theme-transition");
       window.clearTimeout(themeTimer.current);
       themeTimer.current = window.setTimeout(
@@ -96,7 +89,7 @@ const Navbar = () => {
         420,
       );
     }
-    setTheme(value);
+    setTheme(nextTheme);
   };
 
   useEffect(() => () => window.clearTimeout(themeTimer.current), []);
@@ -185,7 +178,7 @@ const Navbar = () => {
 
           {/* Theme Switcher */}
           <div className="hidden shrink-0 items-center lg:flex">
-            <ThemeSwitch value={currentTheme} onChange={changeTheme} />
+            <ThemeSwitch animKey={iconAnimKey} onToggle={toggleTheme} />
           </div>
 
           {/* Mobile Menu Button */}
@@ -242,7 +235,7 @@ const Navbar = () => {
 
         <div className="flex items-center justify-between px-1">
           <span className="text-base text-muted-foreground">Theme</span>
-          <ThemeSwitch value={currentTheme} onChange={changeTheme} />
+          <ThemeSwitch animKey={iconAnimKey} onToggle={toggleTheme} />
         </div>
       </div>
     </>
