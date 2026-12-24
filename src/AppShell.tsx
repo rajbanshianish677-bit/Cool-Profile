@@ -5,6 +5,8 @@ import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import ExternalLinkGuard from "./components/ExternalLinkGuard.tsx";
+import ErrorBoundary from "./components/ErrorBoundary.tsx";
+import StatusPage from "./pages/StatusPage.tsx";
 import App from "./App.tsx";
 
 const SiteBackground = lazy(() => import("./components/SiteBackground.tsx"));
@@ -47,18 +49,27 @@ const AppShell = () => {
         <ScrollToTop />
         <ExternalLinkGuard />
         <div className="flex-1">
-          <Suspense fallback={null}>
-            <Routes>
-              <Route path="/" element={<App />} />
-              <Route path="/blogs" element={<Blog />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/:slug" element={<ProjectDetail />} />
-              <Route path="/opensource" element={<OpenSource />} />
-              <Route path="/opensource/:slug" element={<OpenSourceDetail />} />
-              <Route path="/blogs/:slug" element={<BlogDetail />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<App />} />
+                <Route path="/blogs" element={<Blog />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/projects/:slug" element={<ProjectDetail />} />
+                <Route path="/opensource" element={<OpenSource />} />
+                <Route
+                  path="/opensource/:slug"
+                  element={<OpenSourceDetail />}
+                />
+                <Route path="/blogs/:slug" element={<BlogDetail />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/403" element={<StatusPage status={403} />} />
+                <Route path="/500" element={<StatusPage status={500} />} />
+                <Route path="/503" element={<StatusPage status={503} />} />
+                <Route path="*" element={<StatusPage status={404} />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </div>
         <Footer />
       </div>

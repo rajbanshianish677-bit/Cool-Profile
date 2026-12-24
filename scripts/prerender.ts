@@ -7,7 +7,10 @@ const entryPath = path.resolve(
 );
 const entry = (await import(entryPath)) as {
   prerenderRoutes: string[];
-  routeMeta: Record<string, { title: string; description: string }>;
+  routeMeta: Record<
+    string,
+    { title: string; description: string; noindex?: boolean }
+  >;
   siteUrl: string;
   render: (url: string) => Promise<string>;
 };
@@ -30,6 +33,12 @@ for (const route of prerenderRoutes) {
   const url = `${siteUrl}${route === "/" ? "/" : route}`;
   const html = template
     .replace(/<title>.*?<\/title>/s, `<title>${esc(meta.title)}</title>`)
+    .replace(
+      "</head>",
+      meta.noindex
+        ? '    <meta name="robots" content="noindex" />\n  </head>'
+        : "</head>",
+    )
     .replace(
       /<link rel="canonical" href="[^"]*"/,
       `<link rel="canonical" href="${url}"`,
@@ -71,7 +80,9 @@ for (const route of prerenderRoutes) {
   const target =
     route === "/"
       ? path.join(dist, "index.html")
-      : path.join(dist, route.replace(/^\//, ""), "index.html");
+      : route === "/404"
+        ? path.join(dist, "404.html")
+        : path.join(dist, route.replace(/^\//, ""), "index.html");
   mkdirSync(path.dirname(target), { recursive: true });
   writeFileSync(target, html);
   console.log(`prerendered ${route}`);
