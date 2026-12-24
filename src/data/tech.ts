@@ -104,4 +104,9 @@ export const projectTech = {
   networking: { name: "Networking" },
   ai: { name: "AI" },
   os: { name: "Operating Systems" },
+  typescript: { name: "TypeScript", icon: "/tech/typescript.svg" },
+  flask: { name: "Flask" },
+  tkinter: { name: "tkinter" },
+  prolog: { name: "Prolog" },
+  assembly: { name: "Assembly" },
 } as const;
