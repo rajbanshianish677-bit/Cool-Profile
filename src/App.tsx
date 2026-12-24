@@ -7,6 +7,7 @@ import QuoteSection from "./components/QuoteSection";
 const ProjectSection = lazy(() => import("./components/ProjectSection"));
 const OpenSourceSection = lazy(() => import("./components/OpenSourceSection"));
 const BlogSection = lazy(() => import("./components/BlogSection"));
+const BookshelfSection = lazy(() => import("./components/BookshelfSection"));
 const Stats = lazy(() => import("./components/Stats"));
 
 const App = () => {
@@ -54,6 +55,15 @@ const App = () => {
           <FadeIn>
             <SkillSection />
           </FadeIn>
+          <Suspense
+            fallback={
+              <div className="h-64 animate-pulse bg-muted/20 rounded-xl" />
+            }
+          >
+            <FadeIn>
+              <BookshelfSection />
+            </FadeIn>
+          </Suspense>
           <Suspense
             fallback={
               <div className="h-24 animate-pulse bg-muted/20 rounded-xl" />
