@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import ExternalLinkGuard from "./components/ExternalLinkGuard.tsx";
+import ClickEffect from "./components/ClickEffect.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 import { projects } from "./data/projects.ts";
 import { slugify } from "./lib/slug.ts";
@@ -93,6 +94,7 @@ const AppShell = () => {
         <Navbar />
         <ScrollToTop />
         <RouteTitle />
+        <ClickEffect />
         <ExternalLinkGuard />
         <div className="flex-1">
           <ErrorBoundary key={pathname}>
