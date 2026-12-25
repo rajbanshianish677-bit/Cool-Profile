@@ -12,7 +12,7 @@ const SkillRow = memo(
   }) => (
     <div className="overflow-hidden">
       <div
-        className={`flex gap-3 w-max will-change-transform ${
+        className={`flex gap-3 w-max will-change-transform hover:[animation-play-state:paused] ${
           direction === "left"
             ? "animate-marquee-left"
             : "animate-marquee-right"
