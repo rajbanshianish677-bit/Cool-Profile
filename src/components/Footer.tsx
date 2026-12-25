@@ -13,14 +13,24 @@ const Footer = () => {
   return (
     <div className="mx-auto w-full max-w-[820px] px-5 pb-[max(3rem,env(safe-area-inset-bottom))] sm:pb-14">
       <footer className="flex flex-col items-center gap-4 border-t border-foreground/10 pt-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <span className="text-[13px] tabular-nums text-caption">
-            &copy; 2026
-          </span>
-          <span className="text-[13px] font-medium tracking-tight text-foreground">
-            Anish Rajbanshi
-          </span>
-        </p>
+        <div className="flex flex-col items-center gap-1 sm:items-start">
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="text-[13px] tabular-nums text-caption">
+              &copy; 2026
+            </span>
+            <span className="text-[13px] font-medium tracking-tight text-foreground">
+              Anish Rajbanshi
+            </span>
+          </p>
+          <a
+            href="https://github.com/CharanMunur/Portfolio"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[11px] text-muted-foreground/45 transition-colors hover:text-muted-foreground"
+          >
+            Based on CharanMunur/Portfolio
+          </a>
+        </div>
 
         <button
           type="button"
