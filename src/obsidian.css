@@ -4,34 +4,33 @@
 :root {
   --r-badge: 10px;
   --r-btn: 999px;
-  --r-thumb: 14px;
-  --r-card: 20px;
-  --r-control: var(
-    --r-badge
-  ); /* buttons and chips; change only this to round them differently */
+  --r-thumb: 16px;
+  --r-card: 22px;
+  --r-control: 12px; /* macOS / iOS continuous control radius */
 
   /* ONE frost setting for everything */
-  --glass-blur: 4px;
+  --glass-blur: 14px;
   --glass-saturate: 180%;
-  --glass-filter: blur(var(--glass-blur));
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 
   /* ENHANCED FROST: Increased opacity values */
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-bg-strong: rgba(255, 255, 255, 0.85);
-  --glass-bg-subtle: rgba(0, 0, 0, 0.06);
-  --glass-bg-control: rgba(255, 255, 255, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-subtle: rgba(0, 0, 0, 0.05);
+  --glass-bg-control: rgba(255, 255, 255, 0.82);
 
-  /* SUBTLE BORDERS: light mode border token #CBD5E1 */
-  --glass-border: #cbd5e1;
-  --glass-border-hover: #94a3b8;
-  --glass-border-subtle: #cbd5e1;
+  /* macOS / iOS hairline borders */
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-border-hover: rgba(15, 23, 42, 0.18);
+  --glass-border-subtle: rgba(15, 23, 42, 0.08);
 
-  --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.05), 0 10px 30px rgba(15, 23, 42, 0.08);
 
-  --edge-top: #cbd5e1;
-  --edge-mid: #cbd5e1;
-  --edge-bot: #cbd5e1;
+  --edge-top: rgba(255, 255, 255, 0.9);
+  --edge-mid: rgba(15, 23, 42, 0.06);
+  --edge-bot: rgba(15, 23, 42, 0.1);
 
   --card-glass: rgba(255, 255, 255, 0.9);
   --card-glass-hover: #ffffff;
@@ -75,17 +74,18 @@
   --glass-bg-subtle: rgba(255, 255, 255, 0.08);
   --glass-bg-control: rgba(255, 255, 255, 0.1);
 
-  /* REFINED BORDERS: Keep them thin but more visible */
-  --glass-border: rgba(255, 255, 255, 0.15); /* was 0.13 - subtle increase */
-  --glass-border-hover: rgba(255, 255, 255, 0.28); /* was 0.25 */
-  --glass-border-subtle: rgba(255, 255, 255, 0.1); /* was 0.08 */
+  /* macOS / iOS hairline dark rim borders */
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(255, 255, 255, 0.24);
+  --glass-border-subtle: rgba(255, 255, 255, 0.09);
 
-  --glass-highlight: rgba(255, 255, 255, 0.16); /* was 0.12 */
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.05), 0 14px 40px rgba(0, 0, 0, 0.45);
 
-  --edge-top: rgba(255, 255, 255, 0.32); /* was 0.28 */
-  --edge-mid: rgba(255, 255, 255, 0.05); /* was 0.04 */
-  --edge-bot: rgba(255, 255, 255, 0.13); /* was 0.1 */
+  --edge-top: rgba(255, 255, 255, 0.34);
+  --edge-mid: rgba(255, 255, 255, 0.08);
+  --edge-bot: rgba(255, 255, 255, 0.06);
 
   --card-glass: rgba(18, 18, 18, 0.85);
   --card-glass-hover: rgba(24, 24, 24, 0.92);
@@ -119,7 +119,7 @@
     border: 1px solid var(--glass-border);
     border-radius: var(--r-card);
     box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
+      inset 0 0.5px 0 var(--glass-highlight),
       var(--glass-shadow);
   }
 

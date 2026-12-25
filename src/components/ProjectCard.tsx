@@ -26,7 +26,7 @@ const ProjectCard = ({
       onFocus={() => prefetchRoute(slug)}
       className="project-card group relative flex h-full w-full flex-col gap-2 overflow-hidden p-3"
     >
-      <div className="relative overflow-hidden rounded-[14px] border border-foreground/10 bg-muted/30">
+      <div className="relative overflow-hidden rounded-(--r-thumb) border border-foreground/10 bg-muted/30">
         {pinned && <span className="thumb-pill">Featured</span>}
         {!pinned && isNew && <span className="thumb-pill">New</span>}
         <img
