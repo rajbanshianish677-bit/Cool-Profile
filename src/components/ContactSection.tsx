@@ -23,11 +23,14 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
             <a
               key={social.name}
               href={social.href}
+              aria-label={
+                social.handle ? `${social.name}: ${social.handle}` : social.name
+              }
               target={social.href.startsWith("mailto") ? undefined : "_blank"}
               rel={social.href.startsWith("mailto") ? undefined : "noreferrer"}
-              className="glass group flex min-h-14 items-center justify-between p-4 transition-[border-color,background] duration-250 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
+              className="glass group flex min-h-14 items-center justify-between gap-3 p-4 transition-[border-color,background] duration-250 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
             >
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-center gap-4">
                 {social.darkIcon ? (
                   <>
                     <img
@@ -35,14 +38,14 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
                       alt=""
                       width={24}
                       height={24}
-                      className="block h-6 w-6 rounded-sm object-contain dark:hidden"
+                      className="block h-6 w-6 shrink-0 rounded-sm object-contain dark:hidden"
                     />
                     <img
                       src={social.darkIcon}
                       alt=""
                       width={24}
                       height={24}
-                      className="hidden h-6 w-6 rounded-sm object-contain dark:block"
+                      className="hidden h-6 w-6 shrink-0 rounded-sm object-contain dark:block"
                     />
                   </>
                 ) : (
@@ -51,11 +54,20 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
                     alt=""
                     width={24}
                     height={24}
-                    className="h-6 w-6 rounded-sm object-contain"
+                    className="h-6 w-6 shrink-0 rounded-sm object-contain"
                   />
                 )}
-                <span className="text-[15px] tracking-tight">
-                  {social.name}
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[15px] font-medium leading-tight tracking-tight text-foreground">
+                    {social.name}
+                  </span>
+                  {social.handle ? (
+                    <span className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+                      <span className="overflow-hidden truncate text-xs text-muted-foreground">
+                        {social.handle}
+                      </span>
+                    </span>
+                  ) : null}
                 </span>
               </div>
               <ArrowUpRight
