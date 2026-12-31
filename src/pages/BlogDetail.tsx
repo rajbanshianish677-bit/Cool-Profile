@@ -108,6 +108,7 @@ const BlogDetail = () => {
                     src={src}
                     alt={alt ?? ""}
                     loading="lazy"
+                    decoding="async"
                     className="w-full rounded-[14px] border border-foreground/10"
                   />
                 ),

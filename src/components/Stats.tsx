@@ -279,6 +279,7 @@ const Stats = ({
                         width={20}
                         height={20}
                         loading="lazy"
+                        decoding="async"
                         className="size-5 rounded-full object-cover"
                       />
                     )}

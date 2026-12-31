@@ -25,6 +25,8 @@ const TechIcon = ({ item, className, showLabel = false }: TechIconProps) => {
         alt={item.name}
         width={20}
         height={20}
+        loading="lazy"
+        decoding="async"
         className={cn("block", className, item.darkIcon ? "dark:hidden" : "")}
       />
       {item.darkIcon ? (
@@ -33,6 +35,8 @@ const TechIcon = ({ item, className, showLabel = false }: TechIconProps) => {
           alt={item.name}
           width={20}
           height={20}
+          loading="lazy"
+          decoding="async"
           className={cn("hidden", className, "dark:block")}
         />
       ) : null}

@@ -75,6 +75,7 @@ const ProjectDetail = () => {
             width={640}
             height={360}
             loading="lazy"
+            decoding="async"
             onError={(e) => {
               if (e.currentTarget.src.endsWith(DEFAULT_PROJECT_IMAGE)) return;
               e.currentTarget.src = DEFAULT_PROJECT_IMAGE;

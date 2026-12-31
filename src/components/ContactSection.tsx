@@ -38,6 +38,8 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
                       alt=""
                       width={24}
                       height={24}
+                      loading="lazy"
+                      decoding="async"
                       className="block h-6 w-6 shrink-0 rounded-sm object-contain dark:hidden"
                     />
                     <img
@@ -45,6 +47,8 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
                       alt=""
                       width={24}
                       height={24}
+                      loading="lazy"
+                      decoding="async"
                       className="hidden h-6 w-6 shrink-0 rounded-sm object-contain dark:block"
                     />
                   </>
@@ -54,6 +58,8 @@ const ContactSection = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) => {
                     alt=""
                     width={24}
                     height={24}
+                    loading="lazy"
+                    decoding="async"
                     className="h-6 w-6 shrink-0 rounded-sm object-contain"
                   />
                 )}

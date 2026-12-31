@@ -20,13 +20,19 @@ const OpenSourceCard = ({ project }: { project: OpenSourceProject }) => {
         <img
           src={project.logoLight}
           alt={project.name}
+          width={72}
+          height={72}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain dark:hidden"
         />
         <img
           src={project.logoDark}
           alt={project.name}
+          width={72}
+          height={72}
           loading="lazy"
+          decoding="async"
           className="hidden h-full w-full object-contain dark:block"
         />
       </div>

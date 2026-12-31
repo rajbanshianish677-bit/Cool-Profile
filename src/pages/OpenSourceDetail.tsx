@@ -67,11 +67,19 @@ const OpenSourceDetail = () => {
               <img
                 src={project.logoLight}
                 alt={project.name}
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-contain dark:hidden"
               />
               <img
                 src={project.logoDark}
                 alt={project.name}
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 className="hidden h-full w-full object-contain dark:block"
               />
             </div>
