@@ -60,13 +60,16 @@ const template = rawTemplate.replace(
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+const pageUrl = (route: string) =>
+  `${siteUrl}${route === "/" ? "/" : `${route}/`}`;
+
 const serializeJsonLd = (data: Record<string, unknown>) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
 for (const route of prerenderRoutes) {
   const appHtml = await render(route);
   const meta = routeMeta[route] ?? routeMeta["/"];
-  const url = `${siteUrl}${route === "/" ? "/" : route}`;
+  const url = pageUrl(route);
   const ogType = meta.ogType ?? "website";
   const jsonLdTags = (meta.jsonLd ?? [])
     .map(
@@ -146,7 +149,7 @@ const sitemapEntries = prerenderRoutes
   .filter((route) => !routeMeta[route]?.noindex)
   .map((route) => {
     const meta = routeMeta[route];
-    const loc = `${siteUrl}${route === "/" ? "/" : route}`;
+    const loc = pageUrl(route);
     const changefreq = meta?.changefreq ?? "monthly";
     const priority = meta?.priority ?? "0.64";
     return [

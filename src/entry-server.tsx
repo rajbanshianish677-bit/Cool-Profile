@@ -92,6 +92,9 @@ const projectRoutes = projects.map(
   (project) => `/projects/${slugify(project.name)}`,
 );
 
+const pageUrl = (route: string) =>
+  `${SITE}${route === "/" ? "/" : `${route}/`}`;
+
 export const prerenderRoutes: string[] = [
   "/",
   "/projects",
@@ -143,7 +146,7 @@ export const routeMeta: Record<string, RouteMeta> = {
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        url: `${SITE}/projects`,
+        url: pageUrl("/projects"),
         name: "Projects | Anish Rajbanshi",
         description:
           "Cybersecurity, networking, and software projects by Anish Rajbanshi.",
@@ -155,13 +158,13 @@ export const routeMeta: Record<string, RouteMeta> = {
             position: idx + 1,
             name: project.name,
             description: project.description,
-            url: `${SITE}${projectRoutes[idx]}`,
+            url: pageUrl(projectRoutes[idx]),
           })),
         },
       },
       breadcrumb([
         { name: "Home", url: `${SITE}/` },
-        { name: "Projects", url: `${SITE}/projects` },
+        { name: "Projects", url: pageUrl("/projects") },
       ]),
     ],
   },
@@ -174,7 +177,7 @@ export const routeMeta: Record<string, RouteMeta> = {
       {
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        url: `${SITE}/contact`,
+        url: pageUrl("/contact"),
         name: "Contact | Anish Rajbanshi",
         description: "Get in touch with Anish Rajbanshi in Kathmandu, Nepal.",
         mainEntity: { "@id": PERSON_ID },
@@ -182,7 +185,7 @@ export const routeMeta: Record<string, RouteMeta> = {
       personSchema,
       breadcrumb([
         { name: "Home", url: `${SITE}/` },
-        { name: "Contact", url: `${SITE}/contact` },
+        { name: "Contact", url: pageUrl("/contact") },
       ]),
     ],
   },
@@ -223,7 +226,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   ...Object.fromEntries(
     projects.map((project, index) => {
       const route = projectRoutes[index];
-      const url = `${SITE}${route}`;
+      const url = pageUrl(route);
       return [
         route,
         {
@@ -245,7 +248,7 @@ export const routeMeta: Record<string, RouteMeta> = {
             },
             breadcrumb([
               { name: "Home", url: `${SITE}/` },
-              { name: "Projects", url: `${SITE}/projects` },
+              { name: "Projects", url: pageUrl("/projects") },
               { name: project.name, url },
             ]),
           ],
@@ -288,7 +291,7 @@ export function buildLlmsTxt(): string {
     "## Projects",
     "",
     ...projects.flatMap((project, idx) => [
-      `- [${project.name}](${SITE}${projectRoutes[idx]}): ${project.description}`,
+      `- [${project.name}](${pageUrl(projectRoutes[idx])}): ${project.description}`,
       `  - Tech: ${project.techStack.map((t) => t.name).join(", ")}`,
       `  - Source: ${project.githubLink}`,
       ...(project.liveLink !== project.githubLink
@@ -299,8 +302,8 @@ export function buildLlmsTxt(): string {
     "## Key Pages",
     "",
     `- [Home](${SITE}/): Overview, skills, featured projects, education, bookshelf, and contact`,
-    `- [Projects](${SITE}/projects): Full list of cybersecurity, networking, and software projects`,
-    `- [Contact](${SITE}/contact): Direct contact and social links`,
+    `- [Projects](${pageUrl("/projects")}): Full list of cybersecurity, networking, and software projects`,
+    `- [Contact](${pageUrl("/contact")}): Direct contact and social links`,
     "",
   ];
   return lines.join("\n");
