@@ -1,10 +1,19 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const entryPath = path.resolve(
-  import.meta.dirname,
-  "../dist-ssr/entry-server.js",
-);
+const ssrDir = path.resolve(import.meta.dirname, "../dist-ssr");
+const pick = (dir: string) => {
+  try {
+    const name = readdirSync(dir).find((f) => /^entry-server.*\.js$/.test(f));
+    return name ? path.join(dir, name) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+const entryPath = pick(ssrDir) ?? pick(path.join(ssrDir, "assets"));
+if (!entryPath) {
+  throw new Error(`SSR entry file not found in ${ssrDir}`);
+}
 const entry = (await import(entryPath)) as {
   prerenderRoutes: string[];
   routeMeta: Record<
