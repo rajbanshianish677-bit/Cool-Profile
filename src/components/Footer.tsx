@@ -38,7 +38,7 @@ const Footer = () => {
         <div className="flex flex-col items-center gap-1 sm:items-start">
           <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
             <span className="text-[13px] tabular-nums text-caption">
-              &copy; 2026
+              &copy; 2027
             </span>
             <span className="text-[13px] font-medium tracking-tight text-foreground">
               Anish Rajbanshi
